@@ -118,8 +118,8 @@ convertBtn.addEventListener('click',async()=>{
    for(const line of lines)paragraphs.push(new docx.Paragraph({children:[new docx.TextRun(line)],spacing:{after:120}}));
   }
   if(!paragraphs.length)throw new Error('No selectable text was found. This may be a scanned PDF; scanned documents need OCR, which this tool does not currently provide.');
-  const document=new docx.Document({sections:[{properties:{},children:paragraphs}]});
-  const blob=await docx.Packer.toBlob(document);
+  const docxDocument=new docx.Document({sections:[{properties:{},children:paragraphs}]});
+  const blob=await docx.Packer.toBlob(docxDocument);
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;a.download=selectedFile.name.replace(/\.pdf$/i,'')+'.docx';
