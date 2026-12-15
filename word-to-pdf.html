@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Convert a DOCX Word document to PDF using your browser. Preview your document and save it as a PDF without uploading the file to SmartToolsHub.">
+<meta name="theme-color" content="#101a35">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://smarttoolshubpro.github.io/word-to-pdf.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartToolsHub">
+<meta property="og:title" content="Word to PDF Converter Online Free | SmartToolsHub">
+<meta property="og:description" content="Convert DOCX Word documents to PDF in your browser. Preview and print or save as PDF without uploading your document to SmartToolsHub.">
+<meta property="og:url" content="https://smarttoolshubpro.github.io/word-to-pdf.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Word to PDF Converter Online Free | SmartToolsHub">
+<meta name="twitter:description" content="Convert DOCX Word documents to PDF in your browser.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Word to PDF Converter","url":"https://smarttoolshubpro.github.io/word-to-pdf.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Preview a DOCX Word document in the browser and use the browser print dialog to save it as a PDF."}
+</script>
+<title>Word to PDF Converter Online Free | SmartToolsHub</title>
+<script src="https://unpkg.com/jszip/dist/jszip.min.js"></script>
+<script src="https://unpkg.com/docx-preview/dist/docx-preview.min.js"></script>
+<style>
+:root{--ink:#15213b;--muted:#58647a;--bg:#f5f7fc;--card:#fff;--line:#e5eaf3;--brand:#5b5ce2;--teal:#8ee5d8;--shadow:0 12px 35px #1725540d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#101a35,#202e59);color:#fff;padding:18px max(22px,calc((100% - 1050px)/2))}
+nav{display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font-weight:850;font-size:21px;letter-spacing:-.6px}.logo span{color:#7ee2d4}nav a{color:#dce5ff;text-decoration:none;margin-left:16px;font-size:14px}
+.hero{max-width:1050px;margin:auto;padding:42px 22px 58px;text-align:center}.eyebrow{color:var(--teal);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:12px}h1{font-size:clamp(32px,5vw,48px);line-height:1.1;letter-spacing:-1.5px;margin:13px auto}.hero p{color:#c6d1eb;max-width:720px;margin:12px auto 0;font-size:16px}
+main{max-width:920px;margin:-24px auto 0;padding:0 22px 60px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(20px,4vw,32px);box-shadow:var(--shadow);margin-bottom:20px}
+.upload{border:2px dashed #cbd2e4;border-radius:14px;padding:28px 18px;text-align:center;background:#fafbff}.upload input{display:block;margin:16px auto 0;max-width:100%}
+button{border:0;border-radius:10px;background:var(--brand);color:#fff;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#edf0f7;color:#26334f}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:center}
+.status{margin-top:14px;padding:12px 14px;border-radius:10px;background:#f1f4fa;color:#33415e;white-space:pre-wrap}.status.error{background:#fff0f0;color:#9b1c1c}.status.success{background:#eaf8f2;color:#176344}
+.note{font-size:13px;color:var(--muted)}#preview{overflow:auto;background:#e9edf5;border-radius:12px;padding:18px;min-height:80px}#preview:empty{display:none}
+h2{font-size:22px;margin:0 0 12px}h3{font-size:17px;margin:18px 0 5px}.steps{padding-left:22px}.steps li{margin:7px 0}a{color:#4c4dcc}
+footer{background:#101a35;color:#c8d2e8;padding:30px 22px;text-align:center}footer a{color:var(--teal)}
+@media(max-width:560px){nav{flex-wrap:wrap;justify-content:center}nav a{margin:0 8px}.hero{padding-top:34px}}
+@media print{
+ @page{size:auto;margin:16mm}
+ body{background:#fff!important;color:#000!important;font-size:11pt}
+ header,main>.card:not(.preview-card),footer,.no-print{display:none!important}
+ main{max-width:none;margin:0;padding:0}
+ .preview-card{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+ #preview{background:#fff!important;padding:0!important;overflow:visible!important}
+ #preview .docx-wrapper{background:#fff!important;padding:0!important}
+ #preview .docx{box-shadow:none!important;margin:0 auto!important}
+}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Main navigation"><div class="logo">SmartTools<span>Hub</span></div><div><a href="index.html#tools">All tools</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></nav>
+<section class="hero"><div class="eyebrow">Free browser-based tool</div><h1>Word to PDF Converter</h1><p>Open a DOCX Word document, preview it in your browser, then use Print to save a PDF copy. Your document is processed on your device.</p></section>
+</header>
+<main>
+<section class="card no-print">
+<h2>Select your Word document</h2>
+<div class="upload">
+<strong>Choose a DOCX file to get started</strong>
+<p class="note">Supported format: .docx · Maximum file size: 20 MB</p>
+<input id="fileInput" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="Choose a Word DOCX file">
+</div>
+<div id="status" class="status" role="status" aria-live="polite">Choose a DOCX file. Your file is not uploaded to SmartToolsHub.</div>
+<div class="actions">
+<button id="printBtn" type="button" disabled>Save as PDF / Print</button>
+<button id="clearBtn" type="button" class="secondary" disabled>Clear document</button>
+</div>
+<p class="note">When the print window opens, choose “Save as PDF” as the destination. The exact option may vary by browser.</p>
+</section>
+<section class="card preview-card">
+<h2 class="no-print">Document preview</h2>
+<div id="preview" aria-live="polite"></div>
+<p id="emptyHint" class="note no-print">Your document preview will appear here after you select a DOCX file.</p>
+</section>
+<section class="card no-print">
+<h2>How to convert Word to PDF</h2>
+<ol class="steps">
+<li>Select a .docx Word document from your device.</li>
+<li>Wait for the document preview to finish loading.</li>
+<li>Click “Save as PDF / Print”.</li>
+<li>In your browser's print window, choose “Save as PDF” and save the file.</li>
+</ol>
+<h3>Privacy and limitations</h3>
+<p class="note">The selected file is read in your browser and is not sent to a SmartToolsHub server. This tool currently supports modern .docx files, not older .doc files or password-protected documents. Complex layouts, fonts, charts, comments, and page breaks may look different from Microsoft Word. Check the preview before saving.</p>
+</section>
+<section class="card no-print">
+<h2>Explore more free online tools</h2>
+<p><a href="pdf-to-word.html">PDF to Word Converter</a> · <a href="index.html#tools">Browse all SmartToolsHub tools</a></p>
+</section>
+</main>
+<footer><p><strong>SmartToolsHub</strong> — Simple tools. Smarter work.</p><p><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a> · <a href="disclaimer.html">Disclaimer</a></p></footer>
+<script>
+const fileInput=document.getElementById('fileInput');
+const preview=document.getElementById('preview');
+const statusBox=document.getElementById('status');
+const printBtn=document.getElementById('printBtn');
+const clearBtn=document.getElementById('clearBtn');
+const emptyHint=document.getElementById('emptyHint');
+function setStatus(message,type=''){statusBox.textContent=message;statusBox.className='status'+(type?' '+type:'');}
+fileInput.addEventListener('change',async()=>{
+ const file=fileInput.files&&fileInput.files[0];
+ preview.innerHTML='';printBtn.disabled=true;clearBtn.disabled=true;emptyHint.style.display='block';
+ if(!file){setStatus('Choose a DOCX file. Your file is not uploaded to SmartToolsHub.');return;}
+ if(!file.name.toLowerCase().endsWith('.docx')){setStatus('Please choose a modern .docx file. Older .doc files are not supported.','error');fileInput.value='';return;}
+ if(file.size>20*1024*1024){setStatus('This file is larger than the 20 MB limit. Please choose a smaller DOCX file.','error');fileInput.value='';return;}
+ if(typeof window.docx==='undefined'||typeof window.JSZip==='undefined'){setStatus('The document preview library could not load. Check your internet connection and refresh the page.','error');return;}
+ setStatus('Loading and preparing your document preview…');
+ try{
+  await window.docx.renderAsync(file,preview,null,{className:'docx',inWrapper:true,breakPages:true,ignoreLastRenderedPageBreak:false});
+  emptyHint.style.display='none';printBtn.disabled=false;clearBtn.disabled=false;
+  setStatus('Preview ready. Review the document, then click “Save as PDF / Print” and choose “Save as PDF”.','success');
+ }catch(error){
+  preview.innerHTML='';setStatus('We could not read this document. It may be damaged, encrypted, or use unsupported Word features. Try saving it again as a .docx file in Microsoft Word.','error');
+  console.error('DOCX preview error:',error);
+ }
+});
+printBtn.addEventListener('click',()=>{if(!printBtn.disabled)window.print();});
+clearBtn.addEventListener('click',()=>{
+ preview.innerHTML='';fileInput.value='';printBtn.disabled=true;clearBtn.disabled=true;emptyHint.style.display='block';
+ setStatus('Document cleared. Choose another DOCX file when you are ready.');
+});
+</script>
+</body>
+</html>
