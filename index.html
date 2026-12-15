@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="uNgNvnryyPVlkFqvsKVdaXYAzTJwR1mIc8T0reXweGQ" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Use free online tools from SmartToolsHub for word counting, text formatting, calculations, password generation, JSON, image compression and SEO writing.">
+<meta name="description" content="Use free online tools from SmartToolsHub for word counting, text formatting, calculations, password generation, JSON, image compression, document conversion and SEO writing.">
 <meta name="theme-color" content="#101a35">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://smarttoolshubpro.github.io/">
@@ -54,7 +54,7 @@ footer{background:#101a35;color:#c8d2e8;padding:35px 22px;text-align:center}foot
 <div class="hero">
 <div class="eyebrow">Simple tools. Smarter work.</div>
 <h1>Free Online Tools for Text, Calculations &amp; Images</h1>
-<p>Use free online tools to count and format text, calculate percentages, age and BMI, compress and resize images, format JSON, generate passwords, and create SEO-friendly writing drafts. No software installation required.</p>
+<p>Use free online tools to count and format text, calculate percentages, age and BMI, compress and resize images, format JSON, generate passwords, create SEO-friendly writing drafts, and convert Word documents to PDF. No software installation required.</p>
 <div class="search" role="search"><input id="search" type="search" placeholder="Search a tool… e.g. word counter" aria-label="Search tools"><button type="button" onclick="filterTools()">Search</button></div>
 </div>
 </header>
@@ -64,7 +64,7 @@ footer{background:#101a35;color:#c8d2e8;padding:35px 22px;text-align:center}foot
 <div class="section-head"><div><h2 id="tools-heading">Explore free online tools</h2><p>Choose a tool to get started. Search by name or browse a category.</p></div></div>
 <div class="filters" id="filters" aria-label="Filter tools by category"></div>
 <div class="grid" id="grid" aria-live="polite"></div><div class="empty" id="empty">No tools found. Try another search.</div>
-<noscript><p>JavaScript is required to use the interactive tools and search filters on this page. SmartToolsHub currently includes a word counter, case converter, extra-space remover, percentage calculator, age calculator, BMI calculator, password generator, JSON formatter, image compressor, image resizer, meta description generator and bio generator.</p></noscript>
+<noscript><p>JavaScript is required to use the interactive tools and search filters on this page. SmartToolsHub currently includes a word counter, case converter, extra-space remover, percentage calculator, age calculator, BMI calculator, password generator, JSON formatter, image compressor, image resizer, meta description generator bio generator, and Word to PDF converter.</p></noscript>
 </section>
 <section class="panel" id="panel" aria-live="polite"><div class="panel-head"><h2 id="panelTitle">Tool</h2><button class="close" onclick="closeTool()">✕ Close</button></div><div class="tool-ui" id="toolUI"></div></section>
 <section id="all-tool-links" style="margin-top:45px" aria-labelledby="all-tool-links-heading">
@@ -83,6 +83,7 @@ footer{background:#101a35;color:#c8d2e8;padding:35px 22px;text-align:center}foot
 <li><a href="image-resizer.html">Image Resizer</a></li>
 <li><a href="meta-description-generator.html">Meta Description Generator</a></li>
 <li><a href="bio-generator.html">Bio Generator</a></li>
+<li><a href="word-to-pdf.html">Word to PDF Converter</a></li>
 </ul>
 </div>
 </section>
@@ -122,7 +123,8 @@ const tools = [
   {id:'image',name:'Image Compressor',cat:'Image',icon:'🖼️',desc:'Compress an image locally and download the result.'},
   {id:'resize',name:'Image Resizer',cat:'Image',icon:'↔️',desc:'Resize an image to custom dimensions.'},
   {id:'meta',name:'Meta Description Generator',cat:'SEO',icon:'🔎',desc:'Draft a search-friendly meta description.'},
-  {id:'bio',name:'Bio Generator',cat:'AI & Writing',icon:'✨',desc:'Create a short profile bio from your details.'}
+  {id:'bio',name:'Bio Generator',cat:'AI & Writing',icon:'✨',desc:'Create a short profile bio from your details.'},
+  {id:'wordpdf',name:'Word to PDF Converter',cat:'Documents',icon:'📄',desc:'Preview a DOCX document and save it as a PDF.'}
 ];
 let activeCategory = 'All';
 const categories = ['All', ...new Set(tools.map(t => t.cat))];
@@ -138,7 +140,8 @@ const detailPages = {
   image:'image-compressor.html',
   resize:'image-resizer.html',
   meta:'meta-description-generator.html',
-  bio:'bio-generator.html'
+  bio:'bio-generator.html',
+  wordpdf:'word-to-pdf.html'
 };
 const byId = id => document.getElementById(id);
 const val = id => byId(id)?.value ?? '';
