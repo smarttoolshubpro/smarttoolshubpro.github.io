@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Convert text-based PDF files into editable Word DOCX documents in your browser. Files are processed on your device; scanned PDFs require OCR and are not supported.">
+<meta name="theme-color" content="#101a35">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://smarttoolshubpro.github.io/pdf-to-word.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartToolsHub">
+<meta property="og:title" content="PDF to Word Converter Online Free | SmartToolsHub">
+<meta property="og:description" content="Extract text from a PDF and create an editable Word DOCX file in your browser. No file upload to SmartToolsHub.">
+<meta property="og:url" content="https://smarttoolshubpro.github.io/pdf-to-word.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PDF to Word Converter Online Free | SmartToolsHub">
+<meta name="twitter:description" content="Convert text-based PDF files to editable DOCX in your browser.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PDF to Word Converter","url":"https://smarttoolshubpro.github.io/pdf-to-word.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Extract selectable text from PDF documents and create editable DOCX files in the browser."}
+</script>
+<title>PDF to Word Converter Online Free | SmartToolsHub</title>
+<style>
+:root{--ink:#15213b;--muted:#58647a;--bg:#f5f7fc;--card:#fff;--line:#e5eaf3;--brand:#5b5ce2;--teal:#8ee5d8;--shadow:0 12px 35px #1725540d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#101a35,#202e59);color:#fff;padding:18px max(22px,calc((100% - 1050px)/2))}
+nav{display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font-weight:850;font-size:21px;letter-spacing:-.6px}.logo span{color:#7ee2d4}nav a{color:#dce5ff;text-decoration:none;margin-left:16px;font-size:14px}
+.hero{max-width:1050px;margin:auto;padding:42px 22px 58px;text-align:center}.eyebrow{color:var(--teal);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:12px}h1{font-size:clamp(32px,5vw,48px);line-height:1.1;letter-spacing:-1.5px;margin:13px auto}.hero p{color:#c6d1eb;max-width:720px;margin:12px auto 0;font-size:16px}
+main{max-width:920px;margin:-24px auto 0;padding:0 22px 60px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(20px,4vw,32px);box-shadow:var(--shadow);margin-bottom:20px}
+.upload{border:2px dashed #cbd2e4;border-radius:14px;padding:28px 18px;text-align:center;background:#fafbff}.upload input{display:block;margin:16px auto 0;max-width:100%}
+button{border:0;border-radius:10px;background:var(--brand);color:#fff;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#edf0f7;color:#26334f}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:center}
+.status{margin-top:14px;padding:12px 14px;border-radius:10px;background:#f1f4fa;color:#33415e;white-space:pre-wrap}.status.error{background:#fff0f0;color:#9b1c1c}.status.success{background:#eaf8f2;color:#176344}
+.note{font-size:13px;color:var(--muted)}h2{font-size:22px;margin:0 0 12px}h3{font-size:17px;margin:18px 0 5px}.steps{padding-left:22px}.steps li{margin:7px 0}a{color:#4c4dcc}
+footer{background:#101a35;color:#c8d2e8;padding:30px 22px;text-align:center}footer a{color:var(--teal)}
+@media(max-width:560px){nav{flex-wrap:wrap;justify-content:center}nav a{margin:0 8px}.hero{padding-top:34px}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Main navigation"><div class="logo">SmartTools<span>Hub</span></div><div><a href="index.html#tools">All tools</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></nav>
+<section class="hero"><div class="eyebrow">Free browser-based tool</div><h1>PDF to Word Converter</h1><p>Extract selectable text from a PDF and create an editable Word document (.docx). Your file is processed in your browser.</p></section>
+</header>
+<main>
+<section class="card">
+<h2>Select your PDF document</h2>
+<div class="upload">
+<strong>Choose a PDF file to get started</strong>
+<p class="note">Supported format: text-based PDF · Maximum file size: 20 MB · Maximum 100 pages</p>
+<input id="fileInput" type="file" accept=".pdf,application/pdf" aria-label="Choose a PDF file">
+</div>
+<div id="status" class="status" role="status" aria-live="polite">Choose a PDF file. Your file is not uploaded to SmartToolsHub.</div>
+<div class="actions">
+<button id="convertBtn" type="button" disabled>Convert to Word</button>
+<button id="clearBtn" type="button" class="secondary" disabled>Clear file</button>
+</div>
+<p class="note">The output is an editable DOCX document. Text and basic reading order are extracted; original page layout, images, tables, columns and fonts may not be preserved.</p>
+</section>
+<section class="card">
+<h2>How to convert PDF to Word</h2>
+<ol class="steps">
+<li>Select a text-based PDF file from your device.</li>
+<li>Click “Convert to Word” and wait for text extraction.</li>
+<li>Download the generated .docx file.</li>
+<li>Open it in Microsoft Word or another compatible editor and review the formatting.</li>
+</ol>
+<h3>Important limitations</h3>
+<p class="note">Scanned PDFs that contain only page images are not supported because this tool does not include OCR. Password-protected or damaged PDFs may fail. Complex formatting, tables, images, headers and footers may not be reproduced. Always review the converted document.</p>
+</section>
+<section class="card">
+<h2>Explore document tools</h2>
+<p><a href="word-to-pdf.html">Word to PDF Converter</a> · <a href="index.html#tools">Browse all SmartToolsHub tools</a></p>
+</section>
+</main>
+<footer><p><strong>SmartToolsHub</strong> — Simple tools. Smarter work.</p><p><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a> · <a href="disclaimer.html">Disclaimer</a></p></footer>
+<script>
+if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+const fileInput=document.getElementById('fileInput');
+const statusBox=document.getElementById('status');
+const convertBtn=document.getElementById('convertBtn');
+const clearBtn=document.getElementById('clearBtn');
+let selectedFile=null;
+function setStatus(message,type=''){statusBox.textContent=message;statusBox.className='status'+(type?' '+type:'');}
+fileInput.addEventListener('change',()=>{
+ selectedFile=fileInput.files&&fileInput.files[0]||null;
+ convertBtn.disabled=!selectedFile;clearBtn.disabled=!selectedFile;
+ if(!selectedFile){setStatus('Choose a PDF file. Your file is not uploaded to SmartToolsHub.');return;}
+ if(!selectedFile.name.toLowerCase().endsWith('.pdf')||selectedFile.type&&selectedFile.type!=='application/pdf'){setStatus('Please choose a valid PDF file.','error');selectedFile=null;convertBtn.disabled=true;clearBtn.disabled=true;return;}
+ if(selectedFile.size>20*1024*1024){setStatus('This file is larger than the 20 MB limit. Please choose a smaller PDF.','error');selectedFile=null;convertBtn.disabled=true;clearBtn.disabled=true;return;}
+ setStatus('PDF selected. Click “Convert to Word” when ready.');
+});
+convertBtn.addEventListener('click',async()=>{
+ if(!selectedFile)return;
+ if(!window.pdfjsLib||!window.docx){setStatus('A required conversion library could not load. Check your internet connection and refresh the page.','error');return;}
+ convertBtn.disabled=true;clearBtn.disabled=true;setStatus('Reading PDF pages and extracting text…');
+ try{
+  const bytes=await selectedFile.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data:bytes}).promise;
+  if(pdf.numPages>100)throw new Error('This PDF has more than 100 pages. Please choose a shorter document.');
+  const paragraphs=[];
+  for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
+   setStatus('Extracting text from page '+pageNo+' of '+pdf.numPages+'…');
+   const page=await pdf.getPage(pageNo);
+   const content=await page.getTextContent();
+   const items=content.items.filter(item=>item.str&&item.str.trim());
+   let lines=[],current='',lastY=null;
+   for(const item of items){
+    const y=item.transform?item.transform[5]:null;
+    if(lastY!==null&&y!==null&&Math.abs(y-lastY)>3){
+     if(current.trim())lines.push(current.trim());
+     current='';
+    }
+    current+=(current?' ':'')+item.str.trim();
+    lastY=y;
+   }
+   if(current.trim())lines.push(current.trim());
+   if(pageNo>1)paragraphs.push(new docx.Paragraph({children:[],pageBreakBefore:true}));
+   for(const line of lines)paragraphs.push(new docx.Paragraph({children:[new docx.TextRun(line)],spacing:{after:120}}));
+  }
+  if(!paragraphs.length)throw new Error('No selectable text was found. This may be a scanned PDF; scanned documents need OCR, which this tool does not currently provide.');
+  const document=new docx.Document({sections:[{properties:{},children:paragraphs}]});
+  const blob=await docx.Packer.toBlob(document);
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=selectedFile.name.replace(/\.pdf$/i,'')+'.docx';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  setStatus('Conversion complete. Your editable Word document has been downloaded. Please review its formatting.','success');
+ }catch(error){
+  setStatus(error&&error.message?error.message:'We could not convert this PDF. Try another text-based PDF.','error');
+ }finally{convertBtn.disabled=false;clearBtn.disabled=false;}
+});
+clearBtn.addEventListener('click',()=>{fileInput.value='';selectedFile=null;convertBtn.disabled=true;clearBtn.disabled=true;setStatus('File cleared. Choose another PDF when you are ready.');});
+</script>
+</body>
+</html>
