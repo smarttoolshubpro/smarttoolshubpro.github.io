@@ -49,6 +49,7 @@ h3{font-size:18px;margin:22px 0 6px}
 p,li{color:var(--muted)}
 a{color:#4546bf}
 .tip{background:#f0f1ff;border-left:4px solid var(--brand);padding:14px 17px;border-radius:8px;color:#303b5a}
+.example{margin:18px 0;padding:18px;background:#f7f8fc;border:1px solid var(--line);border-radius:12px}.example strong{display:block;margin-bottom:7px;color:var(--ink)}.example pre{margin:7px 0 14px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#26334f;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}.example pre:last-child{margin-bottom:0}
 .cta{margin-top:22px;text-align:center}
 .button{display:inline-block;background:var(--brand);color:white;text-decoration:none;padding:11px 17px;border-radius:9px;font-weight:700}
 .article-image{margin:26px 0 30px}
@@ -102,9 +103,22 @@ footer a{color:#8ee5d8}
 </ol>
 <p>That’s it. There’s no account to create and no separate “clean” button to hunt for—the result updates as you enter your text. If the text is important, keep the original open until you’re happy with the cleaned version.</p>
 
+<h2>Before and after: a quick example</h2>
+<p>Here’s the kind of messy spacing you might get after copying a paragraph from a web page or document. In the first example, the dots are just visual markers for spaces—they make the extra gaps easier to spot.</p>
+<div class="example">
+<strong>Before cleaning</strong>
+<pre>This···is····a·copied···sentence.
+···It·has·spaces·at·the·start·and·end.··</pre>
+<strong>After cleaning</strong>
+<pre>This is a copied sentence.
+It has spaces at the start and end.</pre>
+</div>
+<p>The tool reduces runs of spaces or tabs within each line to one ordinary space, then trims spaces from the beginning and end of that line. You can paste the result straight into an email, draft or document after checking that it still looks right.</p>
+<p><strong>One important exception:</strong> don’t use automatic space cleanup on code, tab-separated data or text where alignment depends on exact spacing. In those cases, a space or tab may be meaningful, so keep the original and choose a more specific editing method.</p>
+
 <h2>How to clean text without losing paragraph breaks</h2>
 <p>One thing worth watching: spaces and line breaks are not the same. Spaces sit between words; line breaks tell your editor where one line or paragraph ends and the next begins. If a cleaner removes every whitespace character, it can squash a neatly written page into one long block. That’s not what you want.</p>
-<p>The SmartToolsHub tool handles each line separately. It reduces repeated horizontal spaces and tabs, trims spaces from the start and end of each line, and leaves line breaks and blank lines in place. Still, give the result a quick look if your source contains a table, a carefully aligned list or anything where spacing has a special purpose.</p>
+<p>The SmartToolsHub tool handles each line separately. It reduces repeated horizontal spaces and tabs to one ordinary space, trims spaces from the start and end of each line, and leaves line breaks and blank lines in place. That means separate paragraphs stay separate. Still, give the result a quick look if your source contains a table, a carefully aligned list or anything where spacing has a special purpose.</p>
 
 <h2>When is a text space remover useful?</h2>
 <ul>
