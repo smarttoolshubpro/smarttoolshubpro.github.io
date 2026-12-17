@@ -96,14 +96,23 @@ footer a{color:#8ee5d8}
 <li>View the live word, character, sentence and paragraph counts.</li>
 <li>Use Copy text to copy your text, or Clear text to start again.</li>
 </ol>
-<h3>What does this tool count?</h3>
-<p><strong>Words:</strong> Groups of text separated by whitespace. <strong>Characters:</strong> All characters, including spaces and line breaks. <strong>Characters (no spaces):</strong> The character total after whitespace is removed. Sentence and paragraph counts are useful estimates based on common punctuation and blank-line formatting.</p>
+<h3>What does this word counter count?</h3>
+<p><strong>Words:</strong> The tool treats each group of non-whitespace text as a word. Punctuation stays attached to the word beside it. <strong>Characters:</strong> The total includes letters, numbers, punctuation, spaces and line breaks. <strong>Characters (no spaces):</strong> This count removes all whitespace, including spaces, tabs and line breaks. <strong>Sentences:</strong> The tool estimates sentences from common end punctuation such as periods, question marks and exclamation marks. <strong>Paragraphs:</strong> A paragraph is a block separated from the next block by a blank line.</p>
+<h3>Word count example</h3>
+<p>Paste this sample into the box to see how the counters work:</p>
+<pre style="white-space:pre-wrap;background:#f5f6ff;border:1px solid #e5e7ff;border-radius:10px;padding:14px;color:#26334f">Good writing is clear and useful.
+Does every sentence need to be short?
+
+A new paragraph starts here.</pre>
+<p>The tool updates all six measurements as you type. The totals are useful for checking a draft, but sentence and paragraph counts are estimates based on the formatting and punctuation in your text.</p>
 <h3>Who can use an online word counter?</h3>
-<p>Students can check assignment limits, writers can track article length, and editors can review drafts. Bloggers, job seekers and professionals can also use a word counter to check emails, reports, essays, applications and social media posts before publishing or sending them.</p>
+<p>Students can check assignment limits, writers can track article length, and editors can review drafts. Bloggers, job seekers and professionals can also check emails, reports, essays, applications and social media posts before publishing or sending them. If a school, publisher or platform uses its own counting rules, follow those rules because word-count methods can differ.</p>
 <h3>How is reading time estimated?</h3>
-<p>The reading-time estimate uses an average pace of 200 words per minute and rounds up to the next whole minute. Actual reading speed varies by person and by the complexity of the text, so treat this figure as a guide.</p>
+<p>The reading-time estimate uses an average pace of 200 words per minute and rounds up to the next whole minute. For example, a 450-word passage is estimated at 3 minutes. Actual reading speed varies by person and by the complexity of the text, so treat this figure as a guide.</p>
 <h3>Does the word counter upload my text?</h3>
-<p>No. Counting is performed in your browser on this page. Your text is not sent to a SmartToolsHub text-processing service.</p>
+<p>No. Counting is performed in your browser on this page. The text is not sent to a SmartToolsHub text-processing service.</p>
+<h3>Can I count text copied from a PDF or Word document?</h3>
+<p>Yes. Copy the text from your document and paste it into the box. If the pasted text has uneven spacing or extra blank lines, you can clean it with the <a href="remove-extra-spaces.html">Remove Extra Spaces tool</a> before checking the count.</p>
 <h3>Explore related free tools</h3>
 <p>Clean pasted text with the <a href="remove-extra-spaces.html">Remove Extra Spaces tool</a>, change capitalization with the <a href="case-converter.html">Case Converter</a>, or browse all utilities on the <a href="index.html#tools">SmartToolsHub tools homepage</a>.</p>
 </section>
@@ -138,8 +147,14 @@ function updateCounts() {
   const sentences = trimmed ? (trimmed.match(/[^.!?]+[.!?]+|[^.!?]+$/gu) || []).filter(s => s.trim()).length : 0;
   const paragraphs = trimmed ? trimmed.split(/\n\s*\n/u).filter(p => p.trim()).length : 0;
   byId('words').textContent = words.toLocaleString();
-  byId('characters').textContent = text.length.toLocaleString();
-  byId('noSpaces').textContent = text.replace(/\s/gu, '').length.toLocaleString();
+  const countCharacters = value => {
+    if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+      return Array.from(new Intl.Segmenter(undefined, {granularity:'grapheme'}).segment(value)).length;
+    }
+    return Array.from(value).length;
+  };
+  byId('characters').textContent = countCharacters(text).toLocaleString();
+  byId('noSpaces').textContent = countCharacters(text.replace(/\s/gu, '')).toLocaleString();
   byId('sentences').textContent = sentences.toLocaleString();
   byId('paragraphs').textContent = paragraphs.toLocaleString();
   byId('reading').textContent = words ? Math.max(1, Math.ceil(words / 200)) + ' min' : '0 min';
