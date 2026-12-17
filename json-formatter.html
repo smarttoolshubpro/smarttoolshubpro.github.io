@@ -112,6 +112,30 @@ footer a{color:#8ee5d8}
 <p>Check the error message for the reported line and column, then review nearby brackets, commas, quotation marks and values. JSON requires double quotes around property names and string values, and it does not allow trailing commas.</p>
 <h3>Does this tool upload my data?</h3>
 <p>No. Formatting, minifying and validation happen locally in your browser. Your input is not sent to SmartToolsHub.</p>
+
+<section class="content-section">
+<h2>Valid JSON: a quick example</h2>
+<p>JSON uses double quotes around property names and text values. It supports objects, arrays, strings, numbers, true, false and null. For example:</p>
+<pre><code>{
+  "name": "Amina",
+  "active": true,
+  "items": ["notebook", "pen"],
+  "score": 18
+}</code></pre>
+<p>Paste the example into the formatter and choose <strong>Format JSON</strong> to see the indentation. You can then change a value and validate the result.</p>
+<h2>Common JSON syntax errors to check</h2>
+<ul>
+<li><strong>Single quotes:</strong> JSON strings and property names need double quotes.</li>
+<li><strong>Trailing commas:</strong> remove the comma after the final item in an object or array.</li>
+<li><strong>Missing brackets:</strong> make sure every opening brace or bracket has a matching closing one.</li>
+<li><strong>Unquoted property names:</strong> write <code>"email"</code>, not <code>email</code>.</li>
+<li><strong>Comments:</strong> standard JSON does not allow JavaScript-style comments.</li>
+</ul>
+<p>Formatting makes valid JSON easier to inspect, but it does not repair every syntax error automatically. Use the reported line and column as a starting point, then validate again.</p>
+<h2>When should you format or minify JSON?</h2>
+<p>Use formatted JSON while reading configuration files, checking API responses or debugging structured data. Minified JSON is useful when a system needs a compact one-line payload. Keep an unchanged copy of important source data before editing it.</p>
+</section>
+
 <h2>Frequently asked questions</h2>
 <details><summary>Is this JSON formatter free?</summary><p>Yes. You can format, validate and minify JSON for free without creating an account.</p></details>
 <details><summary>Can I check whether JSON is valid?</summary><p>Yes. Paste your data and select Validate JSON. The tool checks whether the input follows JSON syntax and reports an error if it cannot be parsed.</p></details>
