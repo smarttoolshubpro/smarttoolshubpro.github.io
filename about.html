@@ -1,48 +1,162 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us | SmartToolsHub</title>
-  <meta name="description" content="Learn about SmartToolsHub and our mission to provide useful free online tools.">
-<link rel="canonical" href="https://smarttoolshubpro.github.io/about.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="SmartToolsHub">
-<meta property="og:title" content="About Us | SmartToolsHub">
-<meta property="og:description" content="Learn about SmartToolsHub and our mission to provide useful free online tools.">
-<meta property="og:url" content="https://smarttoolshubpro.github.io/about.html">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="About Us | SmartToolsHub">
-<meta name="twitter:description" content="Learn about SmartToolsHub and our mission to provide useful free online tools.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Learn about SmartToolsHub, our free online tools for text, calculations, images, SEO writing and document tasks, and our approach to simple browser-based utilities.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#101a35">
+  <link rel="canonical" href="https://smarttoolshubpro.github.io/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SmartToolsHub">
+  <meta property="og:title" content="About SmartToolsHub | Free Online Tools">
+  <meta property="og:description" content="Discover SmartToolsHub's free tools for text, calculations, images, SEO writing and everyday digital tasks.">
+  <meta property="og:url" content="https://smarttoolshubpro.github.io/about.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="About SmartToolsHub">
+  <meta name="twitter:description" content="Learn about our free online tools and our approach to practical browser-based utilities.">
+  <title>About SmartToolsHub | Free Online Tools for Everyday Tasks</title>
+  <style>
+    :root{--ink:#15213b;--muted:#58647a;--bg:#f5f7fc;--card:#fff;--line:#e5eaf3;--brand:#5b5ce2;--teal:#16a6a1;--shadow:0 12px 35px #1725540d}
+    *{box-sizing:border-box}
+    body{margin:0;font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink);background:var(--bg)}
+    a{color:#4849c6}
+    a:focus-visible{outline:3px solid #16a6a1;outline-offset:3px;border-radius:4px}
+    .skip-link{position:absolute;left:-9999px;top:auto}
+    .skip-link:focus{left:12px;top:12px;z-index:1000;background:#fff;color:var(--ink);padding:10px 14px;border-radius:8px}
+    header{background:linear-gradient(120deg,#101a35,#202e59);color:#fff}
+    nav{max-width:1160px;margin:auto;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .logo{font-weight:850;font-size:21px;letter-spacing:-.6px;color:#fff;text-decoration:none}
+    .logo span{color:#7ee2d4}
+    .nav-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}
+    .nav-links a{color:#dce5ff;text-decoration:none;padding:8px 11px;border-radius:8px;font-size:14px}
+    .nav-links a:hover,.nav-links a:focus-visible{background:#ffffff1a;color:#fff}
+    .hero{max-width:900px;margin:auto;padding:58px 22px 76px;text-align:center}
+    .eyebrow{color:#8ee5d8;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:12px}
+    h1{font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-1.8px;margin:14px auto;max-width:820px}
+    .hero p{color:#c6d1eb;max-width:700px;margin:18px auto 0;font-size:17px}
+    main{max-width:1000px;margin:-25px auto 0;padding:0 22px 65px}
+    .intro-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px}
+    .stat,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+    .stat{text-align:center;padding:16px}
+    .stat b{display:block;font-size:17px}
+    .stat small{color:var(--muted)}
+    .card{padding:25px;margin:18px 0}
+    h2{font-size:25px;line-height:1.25;letter-spacing:-.6px;margin:0 0 12px}
+    h3{font-size:17px;margin:20px 0 6px}
+    p{margin:9px 0;color:#35415a}
+    .muted{color:var(--muted)}
+    .tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:17px}
+    .tool-link{display:block;background:#f8f9fe;border:1px solid var(--line);border-radius:12px;padding:15px;text-decoration:none}
+    .tool-link b{display:block;color:var(--ink);margin-bottom:3px}
+    .tool-link span{display:block;color:var(--muted);font-size:13px}
+    .tool-link:hover{border-color:#c9cbff;background:#f1f2ff}
+    .callout{background:#eef8f7;border:1px solid #d5efeb;border-radius:13px;padding:17px;margin-top:16px}
+    .callout p{margin:0}
+    .link-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}
+    .button-link{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;padding:11px 16px;border-radius:10px;font-weight:700}
+    .button-link.secondary{background:#edf0f7;color:#26334f}
+    footer{background:#101a35;color:#c8d2e8;padding:34px 22px;text-align:center}
+    footer b{color:#fff}
+    footer a{color:#8ee5d8}
+    .footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:12px}
+    @media(max-width:700px){nav{flex-wrap:wrap;justify-content:center}.nav-links{width:100%}.hero{padding-top:42px}.intro-strip{grid-template-columns:1fr}.tool-grid{grid-template-columns:1fr}.card{padding:20px}}
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header>
-    <h1>About SmartToolsHub</h1>
-    <a href="./">Home</a>
+    <nav aria-label="Main navigation">
+      <a class="logo" href="./">SmartTools<span>Hub</span></a>
+      <div class="nav-links">
+        <a href="./">Home</a>
+        <a href="./#tools">All tools</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <div class="eyebrow">Simple tools. Smarter work.</div>
+      <h1>About SmartToolsHub</h1>
+      <p>Practical, free online tools that help make everyday digital tasks easier — from working with text and images to calculations and document tasks.</p>
+    </div>
   </header>
 
-  <main>
-    <h2>Welcome to SmartToolsHub</h2>
-    <p>
-      SmartToolsHub is an online platform designed to make everyday
-      digital tasks easier. We bring useful tools together in one place
-      so visitors can work more efficiently.
-    </p>
+  <main id="main-content">
+    <div class="intro-strip" aria-label="SmartToolsHub features">
+      <div class="stat"><b>Free to use</b><small>No subscription required</small></div>
+      <div class="stat"><b>Easy to access</b><small>Use in a modern web browser</small></div>
+      <div class="stat"><b>Made for everyday tasks</b><small>Useful tools in one place</small></div>
+    </div>
 
-    <h2>What We Offer</h2>
-    <p>
-      Our tools cover text editing, calculations, image processing,
-      PDF tasks, SEO, writing assistance and developer utilities.
-    </p>
+    <section class="card">
+      <h2>Welcome to SmartToolsHub</h2>
+      <p>SmartToolsHub is a collection of online utilities created to help people complete common digital tasks without needing to install a separate application for every job. Whether you need to count words, tidy text, calculate a percentage, resize an image or work with a document, you can find a focused tool on the website.</p>
+      <p>Our aim is to keep each tool straightforward: open the page, enter or select the information requested, review the result and use it in your work.</p>
+    </section>
 
-    <h2>Our Mission</h2>
-    <p>
-      Our mission is to make practical online tools accessible and
-      easy to use. We aim to keep improving our tools and user experience.
-    </p>
+    <section class="card">
+      <h2>What you can do here</h2>
+      <p>SmartToolsHub brings together tools for several everyday needs. Browse the homepage to see the full collection.</p>
+      <div class="tool-grid">
+        <a class="tool-link" href="word-counter.html"><b>Text tools</b><span>Count words and characters, convert text case and remove extra spaces.</span></a>
+        <a class="tool-link" href="percentage-calculator.html"><b>Calculators</b><span>Work out percentages, age and general BMI estimates.</span></a>
+        <a class="tool-link" href="image-compressor.html"><b>Image tools</b><span>Compress and resize images for common web and document uses.</span></a>
+        <a class="tool-link" href="json-formatter.html"><b>Developer utilities</b><span>Format and validate JSON and generate passwords.</span></a>
+        <a class="tool-link" href="meta-description-generator.html"><b>Writing and SEO tools</b><span>Create starting drafts for meta descriptions and short bios.</span></a>
+        <a class="tool-link" href="word-to-pdf.html"><b>Document tools</b><span>Convert supported Word documents to PDF and extract text from PDFs into editable documents.</span></a>
+      </div>
+      <div class="link-row"><a class="button-link" href="./#tools">Explore all tools</a></div>
+    </section>
 
-    <p><a href="./">Return to SmartToolsHub</a></p>
+    <section class="card">
+      <h2>How our tools work</h2>
+      <p>Many SmartToolsHub utilities are designed to run directly in your web browser. For tools such as image compression and resizing, the selected image is processed in your browser rather than sent to a SmartToolsHub file-upload service.</p>
+      <p>Processing methods can differ between tools. Some features may use browser libraries or third-party services, and document conversion results can depend on the format and structure of the file. Each tool page should be read for its own instructions and limitations.</p>
+      <div class="callout">
+        <p><strong>A note about privacy:</strong> Do not enter passwords, confidential business information or other sensitive content into online tools unless you are comfortable with how that specific tool works. For more detail about website data, advertising and third-party services, please read our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Our approach</h2>
+      <h3>Keep things simple</h3>
+      <p>We aim to make tools easy to understand, with clear inputs and useful results rather than unnecessary steps.</p>
+      <h3>Make everyday utilities accessible</h3>
+      <p>Our tools are available through a web browser on supported phones, tablets and computers. Some tasks may be more convenient on a larger screen.</p>
+      <h3>Improve based on feedback</h3>
+      <p>We welcome reports about issues, suggestions for improvements and ideas for useful new tools. Feedback helps us decide what to review and improve next.</p>
+    </section>
+
+    <section class="card">
+      <h2>Important information</h2>
+      <p>SmartToolsHub provides general-purpose tools for convenience. Calculator outputs, generated writing and converted documents should be checked before you rely on or publish them. BMI and other calculator results are estimates and are not a substitute for professional advice. Generated SEO text is a starting point and should be reviewed for accuracy, relevance and originality.</p>
+      <p>Features and supported file formats may change as the website is updated. Please review the relevant tool page and our <a href="terms.html">Terms &amp; Conditions</a> and <a href="disclaimer.html">Disclaimer</a> before using results for important purposes.</p>
+    </section>
+
+    <section class="card">
+      <h2>Get in touch</h2>
+      <p>Have a question, found a problem or want to suggest a new tool? We welcome your feedback.</p>
+      <div class="link-row">
+        <a class="button-link" href="contact.html">Contact SmartToolsHub</a>
+        <a class="button-link secondary" href="privacy-policy.html">Read our Privacy Policy</a>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <b>SmartToolsHub</b>
+    <p>Free online tools for everyday digital tasks.</p>
+    <div class="footer-links">
+      <a href="./">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="disclaimer.html">Disclaimer</a>
+    </div>
+    <p><small>&copy; <span id="year"></span> SmartToolsHub. All rights reserved.</small></p>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
