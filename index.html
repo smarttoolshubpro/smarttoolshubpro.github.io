@@ -45,10 +45,11 @@ main{max-width:1160px;margin:-24px auto 0;padding:0 22px 60px}.stats{display:gri
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.filter{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:30px;padding:8px 14px;cursor:pointer}.filter.active{background:#e9eaff;color:#4546bf;border-color:#c9cbff;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);transition:.2s}.tool:hover{transform:translateY(-3px);border-color:#c9cbff}.tool-icon{width:42px;height:42px;border-radius:12px;background:#eff0ff;display:grid;place-items:center;font-size:21px}.tool h3{margin:13px 0 5px;font-size:17px}.tool p{margin:0;color:var(--muted);font-size:13px;min-height:40px}.tool button{margin-top:14px;background:#f0f1ff;color:#4849c6;border:0;border-radius:9px;padding:9px 13px;font-weight:700;cursor:pointer}.tool .learn-more{display:inline-block;margin:14px 0 0 10px;color:#4849c6;font-size:13px;font-weight:700;text-decoration:none}.tool .learn-more:hover{text-decoration:underline}
 .panel{display:none;background:white;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:28px;box-shadow:var(--shadow)}.panel.open{display:block}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.panel h2{margin:0;font-size:22px}.close{border:0;background:#f0f2f8;border-radius:9px;padding:8px 12px;cursor:pointer}
-.tool-ui{margin-top:18px}.tool-ui label{display:block;font-weight:700;margin:12px 0 6px}.tool-ui input,.tool-ui textarea,.tool-ui select{width:100%;border:1px solid #dce2ee;border-radius:10px;padding:11px 12px;font:inherit;background:#fff}.tool-ui textarea{min-height:125px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}.secondary{background:#edf0f7;color:#26334f}.result{margin-top:14px;padding:13px;background:#f3f6fb;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cgpa-semester{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.cgpa-semester-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.cgpa-fields{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}.cgpa-fields label{display:block;font-weight:700;margin:10px 0 6px}.cgpa-fields input{width:100%;min-width:0;border:1px solid #dce2ee;border-radius:10px;padding:11px;font:inherit}.tool-ui{margin-top:18px}.tool-ui label{display:block;font-weight:700;margin:12px 0 6px}.tool-ui input,.tool-ui textarea,.tool-ui select{width:100%;border:1px solid #dce2ee;border-radius:10px;padding:11px 12px;font:inherit;background:#fff}.tool-ui textarea{min-height:125px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}.secondary{background:#edf0f7;color:#26334f}.result{margin-top:14px;padding:13px;background:#f3f6fb;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
 .note{font-size:12px;color:var(--muted);margin-top:10px}.empty{display:none;color:var(--muted);padding:25px;text-align:center}
 footer{background:#101a35;color:#c8d2e8;padding:35px 22px;text-align:center}footer b{color:white}footer a{color:#8ee5d8}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}nav a{margin-left:10px}.hero{padding-top:48px}}
+@media(max-width:650px){.cgpa-fields{grid-template-columns:1fr 1fr}.cgpa-fields>div:first-child{grid-column:1/-1}}
 @media(max-width:540px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}nav{flex-wrap:wrap;justify-content:center}nav .nav-links{width:100%;gap:5px}nav a{margin:0;padding:8px 10px}.search button{padding:11px}.section-head{display:block}}
 </style>
 </head>
@@ -204,6 +205,11 @@ function toolMarkup(id){
     case 'word': return `<label for="txt">Your text</label><textarea id="txt" placeholder="Type or paste your text here…" ></textarea><div class="actions"><button class="btn" data-action="count">Count text</button><button class="btn secondary" data-action="clear">Clear</button></div><div class="result" id="out">Your statistics will appear here.</div>`;
     case 'case': return `${textArea}<p class="note" id="caseCount">Characters: 0 · Words: 0</p><div class="actions"><button class="btn secondary" data-action="copy">Copy original text</button><button class="btn secondary" data-action="clear">Clear</button></div><div class="result" id="out" aria-live="polite"><strong>UPPERCASE</strong>\nYour uppercase text will appear here as you type.\n\n<strong>LOWERCASE</strong>\nYour lowercase text will appear here as you type.\n\n<strong>TITLE CASE</strong>\nYour title case text will appear here as you type.</div>`;
     case 'remove': return `${textArea}<div class="actions"><button class="btn" data-action="clean">Clean spaces</button><button class="btn secondary" data-action="copy">Copy result</button></div><div class="result" id="out"></div>`;
+    case 'cgpa': return `
+<div class="cgpa-semesters" id="cgpaSemesters"></div>
+<div class="actions"><button class="btn" type="button" data-action="cgpa-add">+ Add semester</button><button class="btn" type="button" data-action="cgpa-calculate">Calculate CGPA</button><button class="btn secondary" type="button" data-action="cgpa-reset">Reset all</button></div>
+<div class="result" id="cgpaResult" aria-live="polite">Your overall CGPA will appear here.</div>
+<p class="note">Enter each semester GPA from 0.00 to 4.00 and its total credit hours. The calculation runs in your browser.</p>`;
     case 'percent': return `
 <label for="percentMode">Calculation type</label>
 <select id="percentMode">
@@ -233,6 +239,34 @@ function toolMarkup(id){
     default:return '<p>This tool is not available yet.</p>';
   }
 }
+
+let cgpaSemesterCount=0;
+function initializeCgpaTool(){cgpaSemesterCount=0;const host=byId('cgpaSemesters');if(host)host.innerHTML='';addCgpaSemester();}
+function addCgpaSemester(){
+ const host=byId('cgpaSemesters');if(!host)return;
+ cgpaSemesterCount++;
+ const section=document.createElement('div');section.className='cgpa-semester';
+ section.innerHTML='<div class="cgpa-semester-head"><strong>Semester '+cgpaSemesterCount+'</strong><button class="btn secondary" type="button" data-action="cgpa-remove">Remove</button></div><div class="cgpa-fields"><div><label>Semester name</label><input class="cgpa-name" type="text" value="Semester '+cgpaSemesterCount+'" maxlength="50"></div><div><label>Semester GPA (0.00–4.00)</label><input class="cgpa-gpa" type="number" min="0" max="4" step="0.01" placeholder="e.g. 3.50"></div><div><label>Total credit hours</label><input class="cgpa-credits" type="number" min="0.5" max="60" step="0.5" placeholder="e.g. 15"></div></div>';
+ section.querySelector('[data-action="cgpa-remove"]').addEventListener('click',()=>{section.remove();renumberCgpaSemesters();});
+ host.appendChild(section);
+}
+function renumberCgpaSemesters(){const host=byId('cgpaSemesters');if(!host)return;[...host.querySelectorAll('.cgpa-semester')].forEach((s,i)=>{const label=s.querySelector('.cgpa-name').value.trim()||'Semester '+(i+1);s.querySelector('strong').textContent=label;});}
+function calculateCgpa(){
+ const host=byId('cgpaSemesters'),result=byId('cgpaResult'),sections=[...host.querySelectorAll('.cgpa-semester')];
+ if(!sections.length){result.textContent='Add at least one semester.';return;}
+ let points=0,credits=0;
+ for(const section of sections){
+  const name=section.querySelector('.cgpa-name').value.trim()||'This semester';
+  const gpaInput=section.querySelector('.cgpa-gpa'),creditInput=section.querySelector('.cgpa-credits');
+  const gpa=gpaInput.value===''?NaN:Number(gpaInput.value),credit=creditInput.value===''?NaN:Number(creditInput.value);
+  if(!Number.isFinite(gpa)||gpa<0||gpa>4){result.textContent='Enter a valid GPA from 0.00 to 4.00 for '+name+'.';gpaInput.focus();return;}
+  if(!Number.isFinite(credit)||credit<=0||credit>60){result.textContent='Enter credit hours greater than 0 and no more than 60 for '+name+'.';creditInput.focus();return;}
+  points+=gpa*credit;credits+=credit;
+ }
+ result.textContent='Overall CGPA: '+(points/credits).toFixed(2)+'  |  Semesters: '+sections.length+'  |  Total credit hours: '+credits;
+}
+function resetCgpa(){initializeCgpaTool();const result=byId('cgpaResult');if(result)result.textContent='Your overall CGPA will appear here.';}
+
 function countWords(){const s=val('txt').trim(), words=s?s.split(/\s+/).length:0;output(`Words: ${words}\nCharacters (with spaces): ${val('txt').length}\nCharacters (without spaces): ${val('txt').replace(/\s/g,'').length}\nSentences: ${(s.match(/[.!?]+(?=\s|$)/g)||[]).length}\nParagraphs: ${s?s.split(/\n\s*\n/).filter(x=>x.trim()).length:0}`);}
 function convertCase(type){let s=val('txt');if(!s.trim()){output('Please enter some text first.');return;}if(type==='upper')s=s.toUpperCase();if(type==='lower')s=s.toLowerCase();if(type==='title')s=s.toLowerCase().replace(/\b[\p{L}]/gu,c=>c.toUpperCase());byId('txt').value=s;updateCaseCount();output(s);}
 function updateCaseCount(){const s=val('txt');const el=byId('caseCount');if(el){const words=s.trim()?s.trim().split(/\s+/u).length:0;el.textContent=`Characters: ${s.length} · Words: ${words}`;}}
