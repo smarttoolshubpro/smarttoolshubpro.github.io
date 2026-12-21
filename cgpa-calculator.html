@@ -44,12 +44,12 @@ footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}foot
 <div class="metric"><strong id="totalSemesters">0</strong><span>Semesters included</span></div>
 <div class="metric"><strong id="totalCredits">0</strong><span>Total credit hours</span></div>
 </div>
-<p class="status" id="status" role="status">Enter a semester GPA and its total credit hours. Add more semesters as needed.</p>
+<p class="status" id="status" role="status">Manually type each semester GPA and enter its total credit hours. Add more semesters as needed.</p>
 <div class="note"><strong>Important:</strong> Enter every semester GPA on a 4.0 scale. If your university uses another scale, convert the semester GPA to an equivalent 4.0 value using your institution's official guidance before entering it. This calculator provides an estimate, not an official transcript result.</div>
 </section>
 <section class="info">
 <h2>How to use the semester-wise CGPA calculator</h2>
-<ol><li>Enter a semester label, such as Semester 1 or Fall 2026.</li><li>Enter the GPA earned in that semester, from 0.00 to 4.00.</li><li>Enter the total credit hours counted for that semester.</li><li>Select <strong>+ Add semester</strong> to enter another term.</li><li>Choose <strong>Calculate CGPA</strong> to see your cumulative result.</li></ol>
+<ol><li>Enter a semester label, such as Semester 1 or Fall 2026.</li><li>Manually type the GPA earned in that semester, from 0.00 to 4.00.</li><li>Enter the total credit hours counted for that semester.</li><li>Select <strong>+ Add semester</strong> to enter another term.</li><li>Choose <strong>Calculate CGPA</strong> to see your cumulative result.</li></ol>
 <h3>CGPA formula</h3>
 <p>The calculator weights each semester GPA by that semester's total credit hours. This means a semester with more credit hours has a greater effect on your cumulative CGPA.</p>
 <div class="formula">CGPA = Σ (Semester GPA × Semester Credit Hours) ÷ Σ Semester Credit Hours</div>
@@ -77,7 +77,7 @@ function addSemester(){
  semesterCount++;
  const section=document.createElement("section");
  section.className="semester";
- section.innerHTML='<div class="semester-head"><h3>Semester '+semesterCount+'</h3><button class="remove remove-semester" type="button">Remove</button></div><div class="semester-fields"><div class="field"><label>Semester name or number</label><input class="semester-name" type="text" maxlength="50" placeholder="e.g. Semester 1" value="Semester '+semesterCount+'"></div><div class="field"><label>Semester GPA (0–4.0)</label><input class="semester-gpa" type="number" min="0" max="4" step="0.01" placeholder="e.g. 3.50"></div><div class="field"><label>Total credit hours</label><input class="semester-credits" type="number" min="0.5" max="60" step="0.5" placeholder="e.g. 15"></div></div>';
+ section.innerHTML='<div class="semester-head"><h3>Semester '+semesterCount+'</h3><button class="remove remove-semester" type="button">Remove</button></div><div class="semester-fields"><div class="field"><label>Semester name or number</label><input class="semester-name" type="text" maxlength="50" placeholder="e.g. Semester 1" value="Semester '+semesterCount+'"></div><div class="field"><label>Enter semester GPA manually (0.00–4.00)</label><input class="semester-gpa" type="text" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="Type GPA, e.g. 3.50" aria-label="Manually enter semester GPA"><small>Type your GPA using digits and a decimal point.</small></div><div class="field"><label>Total credit hours</label><input class="semester-credits" type="number" min="0.5" max="60" step="0.5" placeholder="e.g. 15"></div></div>';
  section.querySelector(".remove-semester").addEventListener("click",()=>{section.remove();renumberSemesters()});
  host.appendChild(section);
 }
@@ -92,8 +92,8 @@ function calculate(){
   const name=section.querySelector(".semester-name").value.trim()||"Unnamed semester";
   const gpaInput=section.querySelector(".semester-gpa");
   const creditsInput=section.querySelector(".semester-credits");
-  const gpa=Number(gpaInput.value),credits=Number(creditsInput.value);
-  if(gpaInput.value.trim()===""||!Number.isFinite(gpa)||gpa<0||gpa>4){statusMessage("Enter a GPA from 0.00 to 4.00 for "+name+".");gpaInput.focus();return}
+  const rawGpa=gpaInput.value.trim().replace(",",".");\n  const gpa=rawGpa===""?NaN:Number(rawGpa),credits=Number(creditsInput.value);
+  if(rawGpa===""||!/^\\d+(\\.\\d{1,2})?$/.test(rawGpa)||!Number.isFinite(gpa)||gpa<0||gpa>4){statusMessage("Type a valid GPA from 0.00 to 4.00 for "+name+".");gpaInput.focus();return}
   if(creditsInput.value.trim()===""||!Number.isFinite(credits)||credits<=0||credits>60){statusMessage("Enter credit hours greater than 0 and no more than 60 for "+name+".");creditsInput.focus();return}
   weightedPoints+=gpa*credits;totalCredits+=credits;validCount++;
  }
