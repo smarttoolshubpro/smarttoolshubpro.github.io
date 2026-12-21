@@ -68,7 +68,7 @@ footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}foot
 <ul>
 <li><strong>Find a percentage of a number:</strong> (percentage ÷ 100) × number.</li>
 <li><strong>Find what percentage one number is of another:</strong> (part ÷ whole) × 100.</li>
-<li><strong>Find percentage change:</strong> ((new value − starting value) ÷ starting value) × 100, using a non-zero starting value.</li>
+<li><strong>Find percentage change:</strong> ((new value − starting value) ÷ the absolute value of the starting value) × 100, using a non-zero starting value. This calculator uses the absolute starting value as the denominator.</li>
 </ul>
 <h3>Worked example: calculate a sale discount</h3>
 <p>A jacket costs $80 and has a 25% discount. First calculate 25% of 80: (25 ÷ 100) × 80 = $20. Subtract the $20 discount from the original $80 price. The sale price is $60.</p>
@@ -78,10 +78,14 @@ footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}foot
 <h3>How to increase or decrease a number by a percentage</h3>
 <p>To add a percentage, multiply the original number by 1 plus the rate divided by 100. To take a percentage off, multiply it by 1 minus the rate divided by 100. For example, adding 10% to 80 gives 88 (80 × 1.10), while reducing 80 by 10% gives 72 (80 × 0.90).</p>
 <p>These calculations give the new total directly. They are useful for price changes, budget adjustments and estimating a total after a percentage-based increase or reduction.</p>
+<h3>Why a percentage increase and decrease may not cancel out</h3>
+<p>Percentage changes are calculated using the value at the start of each step. For example, increasing 100 by 10% gives 110. Decreasing that new value by 10% removes 11, leaving 99—not 100. The second 10% is calculated from 110, so it is a different amount from the first 10% of 100.</p>
+<h3>Worked example: calculate an exam score percentage</h3>
+<p>If a student earns 42 marks out of a possible 50, choose “Find what percentage one number is of another”. Enter 42 as the part and 50 as the whole. The result is 84%, because (42 ÷ 50) × 100 = 84. This method also works for completion rates, survey results and other part-to-whole comparisons.</p>
 <h3>What is the difference between percent and percentage points?</h3>
 <p>Percentage points describe the simple difference between two percentages. For example, if a pass rate moves from 40% to 50%, it has increased by 10 percentage points. The relative increase is 25%, because the 10-point rise is one quarter of the original 40%. These two descriptions are related, but they do not mean the same thing.</p>
 <h3>Free online percentage calculator for everyday use</h3>
-<p>Use this calculator for shopping discounts, price changes, exam marks, business figures, budgets, tips and everyday maths. It works in your browser without an account. For percentage change, the starting value must not be zero. When the starting value is negative, percentage-change conventions can vary by subject; check the convention required for your calculation.</p>
+<p>Use this calculator for shopping discounts, price changes, exam marks, business figures, budgets, tips and everyday maths. It works in your browser without an account. For percentage change, the starting value must not be zero. When the starting value is negative, this calculator divides by the absolute value of that starting number and describes the direction according to whether the new value is higher or lower. Some subjects use different conventions for negative starting values, so check which method your assignment or workplace requires.</p>
 <h3>Common percentage calculation mistakes</h3>
 <ul>
 <li>Using the new value instead of the original value as the base when calculating a percentage change.</li>
@@ -97,6 +101,8 @@ footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}foot
 <details><summary>What is the difference between percent and percentage points?</summary><p>Percentage points are the arithmetic difference between two percentages. A move from 40% to 50% is 10 percentage points, while the relative increase compared with 40% is 25%.</p></details>
 <details><summary>How do I calculate a discount?</summary><p>Multiply the original price by the discount percentage and divide by 100. Subtract that discount amount from the original price to get the sale price. For example, 25% off $80 is a $20 discount, leaving $60 to pay.</p></details>
 <details><summary>Why can't I calculate percentage change from zero?</summary><p>The percentage-change formula divides by the starting value. Division by zero is undefined, so a percentage change from zero cannot be expressed as a finite percentage.</p></details>
+<details><summary>How does this calculator handle a negative starting value?</summary><p>For percentage change, it divides the difference between the new and starting values by the absolute value of the starting value. The result is labelled as an increase when the new value is higher, or a decrease when it is lower. Other fields may use a different convention for negative starting values.</p></details>
+<details><summary>Do a 10% increase and a 10% decrease cancel each other out?</summary><p>No. The second percentage is calculated from the changed value. For example, 100 increased by 10% becomes 110; reducing 110 by 10% gives 99.</p></details>
 <details><summary>How do I find the original price before a discount?</summary><p>Divide the discounted price by 1 minus the discount percentage expressed as a decimal. For example, if the sale price is $60 after 25% off, calculate 60 ÷ 0.75 to get the original price of $80.</p></details>
 <details><summary>How do I add or subtract a percentage from a number?</summary><p>To increase a number, multiply it by 1 + (percentage ÷ 100). To decrease it, multiply it by 1 − (percentage ÷ 100). For example, adding 10% to 80 gives 88, while taking 10% off 80 gives 72.</p></details>
 <details><summary>Can I use this percentage calculator on my phone?</summary><p>Yes. The calculator is designed to work on desktop, tablet and mobile screens.</p></details>
