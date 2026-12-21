@@ -177,8 +177,6 @@ function filterTools(){ activeCategory='All'; renderFilters(); render(); byId('t
 function setCat(category){activeCategory=category;renderFilters();render();}
 function closeTool(){byId('panel').classList.remove('open');}
 function openTool(id){
-  // CGPA has its own full page; send homepage card clicks there instead of the generic modal.
-  if(id==='cgpa'){ window.location.href=detailPages.cgpa; return; }
   const tool=tools.find(t=>t.id===id); if(!tool)return;
   byId('panelTitle').textContent=tool.name;
   byId('toolUI').innerHTML=toolMarkup(id);
@@ -188,6 +186,8 @@ function openTool(id){
     if(caseInput) caseInput.addEventListener('input',updateCasePreview);
     updateCasePreview();
   }
+  if(id==='cgpa') initializeCgpaTool();
+  if(id==='remove') updateRemovePreview();
   if(id==='word'){
     const wordInput = byId('txt');
     if(wordInput){
@@ -204,7 +204,7 @@ function toolMarkup(id){
   switch(id){
     case 'word': return `<label for="txt">Your text</label><textarea id="txt" placeholder="Type or paste your text here…" ></textarea><div class="actions"><button class="btn" data-action="count">Count text</button><button class="btn secondary" data-action="clear">Clear</button></div><div class="result" id="out">Your statistics will appear here.</div>`;
     case 'case': return `${textArea}<p class="note" id="caseCount">Characters: 0 · Words: 0</p><div class="actions"><button class="btn secondary" data-action="copy">Copy original text</button><button class="btn secondary" data-action="clear">Clear</button></div><div class="result" id="out" aria-live="polite"><strong>UPPERCASE</strong>\nYour uppercase text will appear here as you type.\n\n<strong>LOWERCASE</strong>\nYour lowercase text will appear here as you type.\n\n<strong>TITLE CASE</strong>\nYour title case text will appear here as you type.</div>`;
-    case 'remove': return `${textArea}<div class="actions"><button class="btn" data-action="clean">Clean spaces</button><button class="btn secondary" data-action="copy">Copy result</button></div><div class="result" id="out"></div>`;
+    case 'remove': return `<label for="txt">Enter or paste your text</label><textarea id="txt" placeholder="Paste or type text with extra spaces here…"></textarea><p class="note" id="removeCounts">0 characters · 0 extra characters removed</p><label for="cleanedText">Cleaned text</label><textarea id="cleanedText" readonly placeholder="Your cleaned text will appear here…"></textarea><p class="note" id="removeOutputCounts">0 characters in cleaned text</p><div class="actions"><button class="btn" data-action="copy-cleaned">Copy cleaned text</button><button class="btn secondary" data-action="clear-remove">Clear all</button></div><p class="note" id="removeStatus" role="status" aria-live="polite">Paste text above to clean it automatically.</p>`;
     case 'cgpa': return `
 <div class="cgpa-semesters" id="cgpaSemesters"></div>
 <div class="actions"><button class="btn" type="button" data-action="cgpa-add">+ Add semester</button><button class="btn" type="button" data-action="cgpa-calculate">Calculate CGPA</button><button class="btn secondary" type="button" data-action="cgpa-reset">Reset all</button></div>
@@ -269,6 +269,22 @@ function calculateCgpa(){
 }
 function resetCgpa(){initializeCgpaTool();const result=byId('cgpaResult');if(result)result.textContent='Your overall CGPA will appear here.';}
 
+function cleanExtraSpaces(text){return text.split(/\r\n|\n|\r/).map(line=>line.replace(/[\t\f\v ]+/g,' ').trim()).join('\n');}
+function updateRemovePreview(){
+ const original=val('txt'),cleaned=cleanExtraSpaces(original),out=byId('cleanedText');
+ if(!out)return;out.value=cleaned;
+ const counts=byId('removeCounts'),outputCounts=byId('removeOutputCounts'),status=byId('removeStatus');
+ if(counts)counts.textContent=original.length.toLocaleString()+' characters · '+Math.max(0,original.length-cleaned.length).toLocaleString()+' extra characters removed';
+ if(outputCounts)outputCounts.textContent=cleaned.length.toLocaleString()+' characters in cleaned text';
+ if(status)status.textContent=original?'Cleaned result updated automatically.':'Paste text above to clean it automatically.';
+}
+async function copyCleanedText(){
+ const out=byId('cleanedText'),status=byId('removeStatus');
+ if(!out||!out.value){if(status)status.textContent='Enter some text before copying the cleaned result.';return;}
+ try{await navigator.clipboard.writeText(out.value);if(status)status.textContent='Cleaned text copied to clipboard.';}
+ catch(e){out.focus();out.select();if(status)status.textContent='Clipboard access is unavailable. The cleaned text is selected so you can copy it manually.';}
+}
+function clearRemoveText(){const input=byId('txt');if(input)input.value='';updateRemovePreview();const status=byId('removeStatus');if(status)status.textContent='Text cleared.';input?.focus();}
 function countWords(){const s=val('txt').trim(), words=s?s.split(/\s+/).length:0;output(`Words: ${words}\nCharacters (with spaces): ${val('txt').length}\nCharacters (without spaces): ${val('txt').replace(/\s/g,'').length}\nSentences: ${(s.match(/[.!?]+(?=\s|$)/g)||[]).length}\nParagraphs: ${s?s.split(/\n\s*\n/).filter(x=>x.trim()).length:0}`);}
 function convertCase(type){let s=val('txt');if(!s.trim()){output('Please enter some text first.');return;}if(type==='upper')s=s.toUpperCase();if(type==='lower')s=s.toLowerCase();if(type==='title')s=s.toLowerCase().replace(/\b[\p{L}]/gu,c=>c.toUpperCase());byId('txt').value=s;updateCaseCount();output(s);}
 function updateCaseCount(){const s=val('txt');const el=byId('caseCount');if(el){const words=s.trim()?s.trim().split(/\s+/u).length:0;el.textContent=`Characters: ${s.length} · Words: ${words}`;}}
@@ -407,7 +423,12 @@ function runToolAction(action,button){
     break;
   case 'upper':convertCase('upper');break;case 'lower':convertCase('lower');break;case 'titlecase':convertCase('title');break;
   case 'copy':if(byId('panelTitle')?.textContent==='Case Converter'){copyCaseText();}else{copyText();}break;
-  case 'clean':byId('txt').value=val('txt').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').trim();output(val('txt'));break;
+  case 'clean':updateRemovePreview();break;
+  case 'copy-cleaned':copyCleanedText();break;
+  case 'clear-remove':clearRemoveText();break;
+  case 'cgpa-add':addCgpaSemester();break;
+  case 'cgpa-calculate':calculateCgpa();break;
+  case 'cgpa-reset':resetCgpa();break;
   case 'percent':calcPercentage();break;
   case 'age':calcAge();break;case 'bmi':calcBMI();break;case 'password':makePassword();break;case 'json':formatJSON();break;
   case 'image':processImage(button.dataset.mode);break;case 'meta':makeMeta();break;case 'bio':makeBio();break;
@@ -423,7 +444,7 @@ byId('toolUI').addEventListener('input',event=>{
  if(!event.target || event.target.id!=='txt') return;
  const title=byId('panelTitle')?.textContent;
  if(title==='Word Counter') countWords();
-
+ if(title==='Remove Extra Spaces') updateRemovePreview();
 });
 byId('search').addEventListener('input',render);
 byId('search').addEventListener('keydown',event=>{if(event.key==='Enter')filterTools();});
