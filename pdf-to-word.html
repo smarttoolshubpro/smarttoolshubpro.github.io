@@ -21,6 +21,18 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Free PDF to Word Converter","url":"https://smarttoolshubpro.github.io/pdf-to-word.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"description":"Extract selectable text from a text-based PDF and create an editable DOCX file in your browser. Scanned PDFs requiring OCR are not supported.","featureList":["Extract selectable PDF text","Download editable DOCX file","Browser-based processing","20 MB file limit","100-page limit"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I convert a PDF to Word?","acceptedAnswer":{"@type":"Answer","text":"Select a text-based PDF, click Convert to Word, and wait while the tool extracts its text. The editable DOCX file will download to your device."}},
+{"@type":"Question","name":"Is this PDF to Word converter free?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can use this browser-based PDF to Word converter for free without creating an account."}},
+{"@type":"Question","name":"Are my PDF files uploaded?","acceptedAnswer":{"@type":"Answer","text":"The selected PDF is processed locally in your browser and is not sent to a SmartToolsHub upload service. Supporting PDF and DOCX libraries load from external CDNs."}},
+{"@type":"Question","name":"Can I convert scanned PDFs?","acceptedAnswer":{"@type":"Answer","text":"No. Scanned PDFs contain page images rather than selectable text. This tool does not include OCR."}},
+{"@type":"Question","name":"Will the converted Word document keep the original formatting?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. The converter extracts selectable text and creates a DOCX file. Original layouts, images, tables, columns, fonts, headers and footers may not be preserved."}},
+{"@type":"Question","name":"What are the file limits?","acceptedAnswer":{"@type":"Answer","text":"PDF files must be 20 MB or smaller and contain no more than 100 pages."}},
+{"@type":"Question","name":"Can I convert a password-protected PDF?","acceptedAnswer":{"@type":"Answer","text":"A password-protected PDF may not be readable. If authorized, remove its password using a trusted PDF application and select the unlocked file."}},
+{"@type":"Question","name":"Does the converter preserve tables, images and fonts?","acceptedAnswer":{"@type":"Answer","text":"Not reliably. Tables may become plain text, columns may be read in the wrong order, images may be omitted, and fonts or line spacing may change."}},
+{"@type":"Question","name":"Can I use the converter on a phone?","acceptedAnswer":{"@type":"Answer","text":"Mobile browser download handling varies. A desktop browser is recommended for larger documents and easier formatting checks."}}
+]}</script>
 <title>Free PDF to Word Converter Online | SmartToolsHub</title>
 <style>
 :root{--ink:#15213b;--muted:#58647a;--bg:#f5f7fc;--card:#fff;--line:#e5eaf3;--brand:#5b5ce2;--teal:#8ee5d8;--shadow:0 12px 35px #1725540d}
@@ -55,7 +67,8 @@ footer{background:#101a35;color:#c8d2e8;padding:30px 22px;text-align:center}foot
 <button id="convertBtn" type="button" disabled>Convert to Word</button>
 <button id="clearBtn" type="button" class="secondary" disabled>Clear file</button>
 </div>
-<p class="note">The output is an editable DOCX document. Text and basic reading order are extracted; original page layout, images, tables, columns and fonts may not be preserved.</p>
+<p class="note">This is a text-extraction tool, not a full layout-preserving PDF converter. It creates an editable DOCX from selectable PDF text; it does not recreate the original pages.</p>
+<p class="note"><strong>Best results:</strong> Use a text-based PDF with a simple, single-column layout. Desktop browsers are recommended for larger files and easier review. Mobile browsers may handle downloads differently.</p>
 </section>
 <section class="card">
 <h2>How to convert PDF to Word</h2>
@@ -65,15 +78,16 @@ footer{background:#101a35;color:#c8d2e8;padding:30px 22px;text-align:center}foot
 <li>Download the generated .docx file.</li>
 <li>Open it in Microsoft Word or another compatible editor and review the formatting.</li>
 </ol>
-<h3>Important limitations</h3>
-<p class="note">Scanned PDFs that contain only page images are not supported because this tool does not include OCR. Password-protected or damaged PDFs may fail. Complex formatting, tables, images, headers and footers may not be reproduced. Always review the converted document.</p>
+<h3>What this PDF to Word converter can preserve</h3>
+<p class="note">The tool extracts selectable text and creates basic paragraphs in a DOCX file. It does not reliably preserve page design. For example, text in columns may be joined in the wrong order, table cells may become plain text, and images, headers, footers, page numbers, tracked changes and exact page breaks are not carried over. Fonts may also look different because the DOCX uses the fonts available on the device where it is opened.</p>
+<p class="note">Scanned, password-protected or damaged PDFs may not convert. Scanned files need OCR before this tool can extract their text.</p>
 </section>
 <section class="card">
 
 <section class="content-section">
-<h2>Why some PDFs do not convert cleanly</h2>
+<h2>PDF to Word conversion: what affects formatting?</h2>
 <p>A text-based PDF contains selectable text that the converter can extract. A scanned PDF may contain only page images, so there is no text layer to extract. This tool does not include optical character recognition (OCR), which is why image-only scans are not supported.</p>
-<p>Even when text is selectable, PDF reading order can be complicated by columns, sidebars, tables, footnotes and positioned text boxes. The generated Word document is editable, but it may not match the original page layout.</p>
+<p>Even when text is selectable, PDF reading order can be complicated by columns, sidebars, tables, footnotes and positioned text boxes. For example, a two-column page may be extracted across both columns in an unexpected order, and a table may lose its cell structure. Missing fonts can change line wrapping and page length when you open the DOCX.</p>
 <h2>Prepare a PDF for better text extraction</h2>
 <ul>
 <li>Use a PDF with selectable text rather than a scan of printed pages.</li>
@@ -82,8 +96,16 @@ footer{background:#101a35;color:#c8d2e8;padding:30px 22px;text-align:center}foot
 <li>After conversion, review headings, paragraphs, lists, tables and special characters.</li>
 <li>Keep the original PDF so you can compare the extracted content.</li>
 </ul>
-<h2>What to expect in the Word document</h2>
-<p>The converter extracts available text and creates a DOCX file that you can edit in Microsoft Word or another compatible editor. Images, original fonts, columns, headers, footers and exact page breaks may not be retained. Treat the output as a starting point and proofread it before relying on it.</p>
+<h2>How to fix a Word document that looks wrong</h2>
+<p>If the extracted text is out of order or the layout is difficult to use, try these steps:</p>
+<ul>
+<li>Open the original PDF and check that its text can be selected and copied.</li>
+<li>If the PDF came from Word, recreate or re-save it from the original DOCX, then export a fresh PDF.</li>
+<li>For complex columns, tables or text boxes, simplify the source document before exporting it again.</li>
+<li>Install the fonts used in the original document, if you have permission to use them, then reopen the DOCX.</li>
+<li>For a layout-faithful result, use the original document in Microsoft Word and choose Save As or Export to PDF instead of converting the PDF back to Word.</li>
+</ul>
+<p>Keep the original PDF and compare the DOCX carefully, especially before sharing or submitting it.</p>
 <p>To create a PDF from a DOCX file instead, use the <a href="word-to-pdf.html">Word to PDF Converter</a>.</p>
 </section>
 
@@ -93,7 +115,7 @@ footer{background:#101a35;color:#c8d2e8;padding:30px 22px;text-align:center}foot
 <h3>The converter says no selectable text was found</h3>
 <p>This usually means the PDF is a scan or contains page images instead of a selectable text layer. This tool does not perform OCR. Use a text-based PDF, or create an OCR-enabled, searchable PDF with another tool before trying again.</p>
 <h3>The Word file looks different from the PDF</h3>
-<p>This converter extracts text and builds a simple editable DOCX document; it does not recreate the original page design. Review paragraph order, line breaks, headings, tables and special characters in Word. Multi-column pages may need manual rearranging.</p>
+<p>This is expected for complex PDFs: the converter extracts text and builds a simple editable DOCX rather than recreating page design. Check paragraph order, tables, columns and special characters. If the source came from Word, export a fresh PDF from the original DOCX and try again. For an exact-looking PDF, use Word's own Save As or Export to PDF.</p>
 <h3>The download does not start</h3>
 <p>Check whether your browser blocked the download, then allow downloads for this page and try again. You can also try a current version of another browser. Keep the original PDF until you have checked the DOCX file.</p>
 <h3>Why does a PDF with fewer than 100 pages still fail?</h3>
@@ -104,7 +126,7 @@ footer{background:#101a35;color:#c8d2e8;padding:30px 22px;text-align:center}foot
 <h3>Is this PDF to Word converter free?</h3>
 <p>Yes. You can use this browser-based PDF to Word converter for free without creating an account.</p>
 <h3>Are my PDF files uploaded?</h3>
-<p>Your selected PDF is processed in your browser and is not designed to be uploaded to a SmartToolsHub server. Your browser downloads the supporting PDF and DOCX libraries from external CDNs.</p>
+<p>The selected PDF is processed locally in your browser; this page does not send the PDF to a SmartToolsHub upload service. Your browser does load the PDF.js and DOCX libraries from external content delivery networks (CDNs), so those providers may receive standard connection information such as your IP address. Avoid using this page for confidential files if that external-library arrangement does not meet your requirements.</p>
 <h3>Can I convert scanned PDFs?</h3>
 <p>No. Scanned PDFs contain page images rather than selectable text. This tool does not currently include OCR, so it cannot extract text from image-only pages.</p>
 <h3>Will the converted Word document keep the original formatting?</h3>
@@ -113,8 +135,10 @@ footer{background:#101a35;color:#c8d2e8;padding:30px 22px;text-align:center}foot
 <p>PDF files must be 20 MB or smaller and contain no more than 100 pages.</p>
 <h3>Can I convert a password-protected PDF?</h3>
 <p>No. A password-protected PDF may not be readable by this converter. If you are authorized to access the document, remove its password using a trusted PDF application and then select the unlocked file.</p>
-<h3>Does the converter preserve tables and columns?</h3>
-<p>Not reliably. Text may be extracted in a different order, especially in multi-column documents or complex tables. Check the result and rebuild any important table or layout in Word.</p>
+<h3>Does the converter preserve tables, images and fonts?</h3>
+<p>Not reliably. Tables may become plain text, columns may be read in the wrong order, and images may not appear in the DOCX. Fonts and line spacing can also change, especially if the original fonts are unavailable on your device. Rebuild important layouts in Word.</p>
+<h3>Can I use the converter on a phone?</h3>
+<p>You can select a PDF in a mobile browser, but download handling and opening DOCX files vary by device and browser. For larger documents or easier formatting checks, a desktop browser is recommended. If a download does not appear, check your browser's Downloads list.</p>
 </section>
 <section class="card">
 <h2>Explore document tools</h2>
