@@ -176,6 +176,8 @@ function filterTools(){ activeCategory='All'; renderFilters(); render(); byId('t
 function setCat(category){activeCategory=category;renderFilters();render();}
 function closeTool(){byId('panel').classList.remove('open');}
 function openTool(id){
+  // CGPA has its own full page; send homepage card clicks there instead of the generic modal.
+  if(id==='cgpa'){ window.location.href=detailPages.cgpa; return; }
   const tool=tools.find(t=>t.id===id); if(!tool)return;
   byId('panelTitle').textContent=tool.name;
   byId('toolUI').innerHTML=toolMarkup(id);
