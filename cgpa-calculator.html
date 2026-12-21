@@ -92,8 +92,9 @@ function calculate(){
   const name=section.querySelector(".semester-name").value.trim()||"Unnamed semester";
   const gpaInput=section.querySelector(".semester-gpa");
   const creditsInput=section.querySelector(".semester-credits");
-  const rawGpa=gpaInput.value.trim().replace(",",".");\n  const gpa=rawGpa===""?NaN:Number(rawGpa),credits=Number(creditsInput.value);
-  if(rawGpa===""||!/^\\d+(\\.\\d{1,2})?$/.test(rawGpa)||!Number.isFinite(gpa)||gpa<0||gpa>4){statusMessage("Type a valid GPA from 0.00 to 4.00 for "+name+".");gpaInput.focus();return}
+  const rawGpa=gpaInput.value.trim().replace(",",".");
+  const gpa=rawGpa===""?NaN:Number(rawGpa),credits=Number(creditsInput.value);
+  if(rawGpa===""||!/^\d+(\.\d{1,2})?$/.test(rawGpa)||!Number.isFinite(gpa)||gpa<0||gpa>4){statusMessage("Type a valid GPA from 0.00 to 4.00 for "+name+".");gpaInput.focus();return}
   if(creditsInput.value.trim()===""||!Number.isFinite(credits)||credits<=0||credits>60){statusMessage("Enter credit hours greater than 0 and no more than 60 for "+name+".");creditsInput.focus();return}
   weightedPoints+=gpa*credits;totalCredits+=credits;validCount++;
  }
