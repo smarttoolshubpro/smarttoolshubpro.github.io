@@ -17,7 +17,7 @@
 <meta name="twitter:title" content="Free Word to PDF Converter Online | SmartToolsHub">
 <meta name="twitter:description" content="Preview a DOCX Word document and save it as a PDF in your browser.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Free Word to PDF Converter","url":"https://smarttoolshubpro.github.io/word-to-pdf.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"description":"Preview a DOCX Word document in your browser and use the browser print dialog to save it as a PDF. The document is processed on your device.","featureList":["DOCX document preview","Browser print dialog to save as PDF","No upload to SmartToolsHub"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Free Word to PDF Converter","url":"https://smarttoolshubpro.github.io/word-to-pdf.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"description":"Preview a DOCX Word document in your browser and use the browser print dialog to save it as a PDF. The document is processed on your device.","featureList":["DOCX document preview","Browser print dialog to save as PDF","No upload to SmartToolsHub"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert a Word document to PDF?","acceptedAnswer":{"@type":"Answer","text":"Select a .docx file, wait for its preview to load, click Save as PDF / Print, then choose Save as PDF in the browser print dialog."}},{"@type":"Question","name":"Is this Word to PDF converter free?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can use this browser-based converter for free without creating an account."}},{"@type":"Question","name":"Are my Word documents uploaded?","acceptedAnswer":{"@type":"Answer","text":"The selected DOCX file is processed in your browser and is not designed to be uploaded to a SmartToolsHub server. Supporting preview libraries are downloaded from external CDNs."}},{"@type":"Question","name":"Does it support DOC files?","acceptedAnswer":{"@type":"Answer","text":"No. This tool supports modern .docx files. Older .doc files and password-protected documents are not supported."}},{"@type":"Question","name":"What is the maximum file size?","acceptedAnswer":{"@type":"Answer","text":"The maximum supported file size is 20 MB."}},{"@type":"Question","name":"Can I convert Word to PDF on a phone?","acceptedAnswer":{"@type":"Answer","text":"You can try a modern mobile browser, but print and Save as PDF options vary by device. Desktop browsers generally provide more reliable print controls."}},{"@type":"Question","name":"Will the PDF look exactly like the original Word file?","acceptedAnswer":{"@type":"Answer","text":"Not always. Complex layouts and unavailable fonts can render differently. Review the preview and saved PDF before sharing."}}]}]}
 </script>
 <title>Free Word to PDF Converter Online | SmartToolsHub</title>
 <script src="https://unpkg.com/jszip/dist/jszip.min.js"></script>
@@ -51,7 +51,7 @@ footer{background:#101a35;color:#c8d2e8;padding:30px 22px;text-align:center}foot
 <body>
 <header>
 <nav aria-label="Main navigation"><div class="logo">SmartTools<span>Hub</span></div><div><a href="index.html#tools">All tools</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></nav>
-<section class="hero"><div class="eyebrow">Free browser-based tool</div><h1>Word to PDF Converter</h1><p>Convert a DOCX Word document to PDF online for free. Preview your file in your browser, then use Print to save a PDF copy. Your document is processed on your device.</p></section>
+<section class="hero"><div class="eyebrow">Free browser-based tool</div><h1>Convert Word to PDF Without Uploading</h1><p>Convert a DOCX Word document to PDF online for free. Preview your file in your browser, then use Print to save a PDF copy. Your document is processed on your device.</p></section>
 </header>
 <main>
 <section class="card no-print">
@@ -66,7 +66,7 @@ footer{background:#101a35;color:#c8d2e8;padding:30px 22px;text-align:center}foot
 <button id="printBtn" type="button" disabled>Save as PDF / Print</button>
 <button id="clearBtn" type="button" class="secondary" disabled>Clear document</button>
 </div>
-<p class="note">When the print window opens, choose “Save as PDF” as the destination. The exact option may vary by browser.</p>
+<p class="note"><strong>Important:</strong> This tool previews your DOCX in the browser; it does not create a one-click PDF download. Clicking the button opens your browser’s print dialog. Choose “Save as PDF” there. The result depends on your browser’s print engine.</p>
 </section>
 <section class="card preview-card">
 <h2 class="no-print">Document preview</h2>
@@ -74,20 +74,20 @@ footer{background:#101a35;color:#c8d2e8;padding:30px 22px;text-align:center}foot
 <p id="emptyHint" class="note no-print">Your document preview will appear here after you select a DOCX file.</p>
 </section>
 <section class="card no-print">
-<h2>How to convert Word to PDF</h2>
+<h2>How to convert Word to PDF on Windows, Mac and phone</h2>
 <ol class="steps">
 <li>Select a .docx Word document from your device.</li>
 <li>Wait for the document preview to finish loading.</li>
 <li>Click “Save as PDF / Print”.</li>
 <li>In your browser's print window, choose “Save as PDF” and save the file.</li>
 </ol>
-<h3>Privacy and limitations</h3>
-<p class="note">The selected file is read in your browser and is not sent to a SmartToolsHub server. This tool currently supports modern .docx files, not older .doc files or password-protected documents. Complex layouts, fonts, charts, comments, and page breaks may look different from Microsoft Word. Check the preview before saving.</p>
+<h3>Privacy and supported formats</h3>
+<p class="note">Your selected file is read in your browser and is not sent to a SmartToolsHub application server. This tool supports modern .docx files up to 20 MB; older .doc files and password-protected documents are not supported. It creates a browser preview and uses your browser’s print feature to save the PDF.</p>
 </section>
 <section class="card no-print">
 
 <section class="content-section">
-<h2>Check the document before saving as PDF</h2>
+<h2>Check your Word document before saving as PDF</h2>
 <p>Open the preview and look for missing text, unexpected page breaks, shifted images and changes to tables or spacing. The browser-based preview may not reproduce every Microsoft Word feature exactly, so compare important documents with the original before sharing them.</p>
 <h2>Browser print settings to review</h2>
 <ul>
@@ -98,8 +98,10 @@ footer{background:#101a35;color:#c8d2e8;padding:30px 22px;text-align:center}foot
 <li><strong>Background graphics:</strong> enable this option only if the document needs its background colours or graphics printed.</li>
 </ul>
 <p>Browser print options differ, so review the final PDF after saving. Keep the original DOCX in case you need to adjust the layout and create another copy.</p>
-<h2>What this converter can and cannot preserve</h2>
-<p>This tool reads a modern DOCX file in your browser and prepares a preview for printing. It is useful for straightforward documents, but complex fonts, columns, charts, comments, headers, footers and page breaks may change. It does not support older DOC files or password-protected documents.</p>
+<h2>What formatting survives Word to PDF conversion?</h2>
+<p>Simple paragraphs, basic tables and many inline images usually preview well. Multi-column layouts, tracked changes, comments, floating images, unusual headers and footers, and complex page breaks may shift or disappear. Missing fonts can be substituted by the browser, changing line breaks, spacing and page count. If a font is not available on your device, install it or replace it with a commonly supported font before previewing again.</p>
+<p>If the preview is wrong, open the original in Word and save a fresh .docx copy, simplify complex columns or floating elements, and try again. For documents where exact layout matters, use Microsoft Word’s own <strong>Save As</strong> or <strong>Export to PDF</strong> option.</p>
+<p class="note"><strong>Mobile note:</strong> File selection and print options vary across phones. Desktop browsers generally provide more reliable print controls and are recommended for important documents. On iPhone or Android, use the browser or system share/print menu if available; the exact steps depend on your device and browser.</p>
 <p>If you need to turn a text-based PDF into an editable document instead, use the <a href="pdf-to-word.html">PDF to Word Converter</a>.</p>
 </section>
 
@@ -107,7 +109,7 @@ footer{background:#101a35;color:#c8d2e8;padding:30px 22px;text-align:center}foot
 <h3>The file will not load</h3>
 <p>Check that the document is saved in the .docx format and is not password-protected. If the file is damaged or unusually complex, open it in a word processor and save a fresh DOCX copy before trying again. The file must also be no larger than 20 MB.</p>
 <h3>The preview looks different from Word</h3>
-<p>Some fonts and advanced document features are not reproduced exactly by browser previews. Check page breaks, tables, images, headers and footers. If the layout is important, compare the preview with the original and adjust the DOCX before converting.</p>
+<p>Missing fonts, columns, floating images and complex page breaks can change the layout. Re-save the document as .docx in Word, use simpler formatting, or choose Word’s own Save As PDF / Export option when precise formatting is essential.</p>
 <h3>I cannot find Save as PDF</h3>
 <p>After clicking the print button, look for the Destination or Printer option in your browser's print dialog. Select Save as PDF, then confirm the page size, orientation and margins before saving. On some devices, the wording and location of these settings may be different.</p>
 <h2>Word to PDF converter FAQs</h2>
@@ -121,14 +123,15 @@ footer{background:#101a35;color:#c8d2e8;padding:30px 22px;text-align:center}foot
 <p>No. This tool supports modern .docx files. Older .doc files and password-protected documents are not supported.</p>
 <h3>What is the maximum file size?</h3>
 <p>The maximum supported file size is 20 MB. If your document is larger, reduce its size or create a smaller DOCX copy before selecting it.</p>
-<h3>Can I use this converter on a phone?</h3>
-<p>You can try it in a modern mobile browser that supports file selection and printing. Print and Save as PDF options vary by device, so a desktop browser may offer more control over page settings.</p>
+<h3>Can I convert Word to PDF on a phone?</h3>
+<p>You can try a modern mobile browser, but file selection and Save as PDF controls differ between iOS, Android and browsers. Desktop works best when you need predictable page size, margins and layout.</p>
 <h3>Will the PDF look exactly like the original Word file?</h3>
 <p>Not always. Complex layouts, fonts, charts, comments, and page breaks may render differently. Review the preview and the saved PDF before sharing it.</p>
 </section>
 <section class="card no-print">
-<h2>Explore more free online tools</h2>
+<h2>Explore related document tools</h2>
 <p><a href="pdf-to-word.html">PDF to Word Converter</a> · <a href="index.html#tools">Browse all SmartToolsHub tools</a></p>
+<p class="note">Coming soon: practical guides to compressing PDFs and reducing Word document file size.</p>
 </section>
 </main>
 <footer><p><strong>SmartToolsHub</strong> — Simple tools. Smarter work.</p><p><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a> · <a href="disclaimer.html">Disclaimer</a></p></footer>
