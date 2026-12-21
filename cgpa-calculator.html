@@ -1,14 +1,113 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Calculate semester GPA and cumulative CGPA on a 4.0 scale using course grades and credit hours. Add subjects and semesters with this free online calculator."><meta name="theme-color" content="#101a35"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://smarttoolshubpro.github.io/cgpa-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="SmartToolsHub"><meta property="og:title" content="Free CGPA Calculator – GPA & Semester Calculator | SmartToolsHub"><meta property="og:description" content="Calculate semester GPA and cumulative CGPA on a 4.0 scale using grades and credit hours."><meta property="og:url" content="https://smarttoolshubpro.github.io/cgpa-calculator.html"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SmartToolsHub CGPA Calculator","url":"https://smarttoolshubpro.github.io/cgpa-calculator.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"description":"A free calculator for estimating semester GPA and cumulative CGPA on an example 4.0 grading scale."}</script><title>Free CGPA Calculator – GPA &amp; Semester Calculator | SmartToolsHub</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Calculate your cumulative CGPA from semester GPAs and credit hours. Enter each semester on a 4.0 scale with this free, simple semester-wise CGPA calculator.">
+<meta name="theme-color" content="#101a35">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://smarttoolshubpro.github.io/cgpa-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartToolsHub">
+<meta property="og:title" content="Free Semester-Wise CGPA Calculator | SmartToolsHub">
+<meta property="og:description" content="Calculate cumulative CGPA using each semester's GPA and total credit hours on a 4.0 scale.">
+<meta property="og:url" content="https://smarttoolshubpro.github.io/cgpa-calculator.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SmartToolsHub Semester-Wise CGPA Calculator","url":"https://smarttoolshubpro.github.io/cgpa-calculator.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"description":"A free calculator for estimating cumulative CGPA from semester GPAs and credit hours on a 4.0 scale."}</script>
+<title>Free Semester-Wise CGPA Calculator | SmartToolsHub</title>
 <style>
-:root{--ink:#15213b;--muted:#68738b;--bg:#f5f7fc;--line:#e5eaf3;--brand:#5b5ce2;--shadow:0 12px 35px #1725540d}*{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink);background:var(--bg)}header{background:linear-gradient(120deg,#101a35,#202e59);color:#fff;padding:18px 22px}nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:850;font-size:21px;color:#fff;text-decoration:none}.logo span{color:#7ee2d4}nav a:not(.logo){color:#dce5ff;text-decoration:none;font-size:14px}main{max-width:1000px;margin:42px auto;padding:0 22px 55px}.intro{text-align:center;margin:0 auto 28px;max-width:760px}.eyebrow{color:#5556cf;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}h1{font-size:clamp(32px,5vw,48px);line-height:1.12;margin:10px 0}.intro p{color:var(--muted)}.workspace,.info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}.section-title,.semester-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.section-title h2{margin:0;font-size:21px}button,input,select{font:inherit}button{border:0;border-radius:10px;padding:10px 15px;font-weight:700;cursor:pointer}.primary{background:var(--brand);color:white}.secondary{background:#edf0f7;color:#26334f}.add{background:#e9f8f6;color:#087d77}.remove{background:#fff0f0;color:#a33}.semester{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}.semester h3{margin:0;font-size:17px}.course-head,.course{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(130px,1fr) minmax(110px,.7fr) 40px;gap:10px;align-items:center}.course-head{margin:16px 0 6px;color:var(--muted);font-size:12px;font-weight:750}.course{margin:8px 0}.course input,.course select{width:100%;min-width:0;border:1px solid #dce2ee;border-radius:9px;padding:10px;background:white;color:var(--ink)}.course button{padding:8px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.metric{background:#f5f6ff;border:1px solid #e5e7ff;border-radius:12px;padding:15px;text-align:center}.metric strong{display:block;font-size:27px;color:#4546bf;font-variant-numeric:tabular-nums}.metric span{font-size:13px;color:var(--muted)}.status{min-height:24px;color:var(--muted);font-size:13px;margin:12px 0 0}.note{background:#f5f7fc;border-left:4px solid #16a6a1;padding:12px 14px;border-radius:8px;color:#4d5b73;font-size:14px;margin-top:14px}.info{margin-top:24px}.info h2{font-size:22px}.info h3{font-size:17px;margin:20px 0 5px}.info p,.info li{color:#59657d}.info a{color:#4849c6}table{border-collapse:collapse;width:100%;max-width:420px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}footer a{color:#8ee5d8}@media(max-width:650px){main{margin-top:28px}.workspace,.info{padding:16px}.course-head{display:none}.course{grid-template-columns:1fr 1fr 40px;gap:8px}.course input:first-child{grid-column:1/-1}.course button{grid-column:3;grid-row:2}.results{grid-template-columns:1fr 1fr}.metric:last-child{grid-column:span 2}}
-</style></head><body><header><nav><a class="logo" href="index.html">SmartTools<span>Hub</span></a><a href="index.html#tools">All tools</a></nav></header><main><section class="intro"><div class="eyebrow">Free education calculator</div><h1>Free CGPA Calculator</h1><p>Calculate semester GPA and cumulative CGPA using course grades and credit hours. This calculator uses an example 4.0 grading scale and lets you add multiple semesters.</p></section>
-<section class="workspace" aria-label="CGPA calculator"><div class="section-title"><h2>Enter your courses</h2><button class="add" id="addSemester" type="button">+ Add semester</button></div><div id="semesters"></div><div class="actions"><button class="primary" id="calculate" type="button">Calculate GPA &amp; CGPA</button><button class="secondary" id="reset" type="button">Reset all</button></div><div class="results" aria-live="polite"><div class="metric"><strong id="currentGpa">—</strong><span>Latest semester GPA</span></div><div class="metric"><strong id="overallCgpa">—</strong><span>Overall CGPA</span></div><div class="metric"><strong id="totalCredits">0</strong><span>Total counted credit hours</span></div></div><p class="status" id="status" role="status">Add courses, choose a grade and enter credit hours for each course.</p><div class="note"><strong>Grading scale note:</strong> These are example 4.0 grade-point values. Universities use different grading tables, so compare the values with your institution's official policy.</div></section>
-<section class="info"><h2>How to calculate GPA and CGPA</h2><ol><li>Add a semester and enter each course name (optional), grade and credit hours.</li><li>Use <strong>+ Add course</strong> to include more courses.</li><li>Add another semester for a cumulative result across terms.</li><li>Select Calculate to see the latest semester GPA and overall CGPA.</li></ol><h3>GPA formula</h3><p>Multiply each course's grade points by its credit hours, add the results, then divide by the semester's total credit hours.</p><p><strong>GPA = Total (grade points × credit hours) ÷ Total credit hours</strong></p><h3>CGPA formula</h3><p>CGPA applies the same weighted calculation to all entered courses across all semesters. Courses with more credit hours have a greater effect.</p><h3>Example 4.0 grade-point table</h3><table><thead><tr><th>Letter grade</th><th>Grade points</th></tr></thead><tbody><tr><td>A</td><td>4.0</td></tr><tr><td>A−</td><td>3.7</td></tr><tr><td>B+</td><td>3.3</td></tr><tr><td>B</td><td>3.0</td></tr><tr><td>B−</td><td>2.7</td></tr><tr><td>C+</td><td>2.3</td></tr><tr><td>C</td><td>2.0</td></tr><tr><td>C−</td><td>1.7</td></tr><tr><td>D</td><td>1.0</td></tr><tr><td>F</td><td>0.0</td></tr></tbody></table><h3>Important limitations</h3><p>This is a general estimation tool, not an official university result. Institutions may use different grade mappings, exclude certain courses, apply repeat-course replacement rules, or treat pass/fail and withdrawals differently. Enter only courses your university includes in its GPA calculation.</p><h3>Frequently asked questions</h3><h4>Can I calculate GPA for one semester?</h4><p>Yes. Enter one semester; the semester GPA and overall CGPA will be the same.</p><h4>Can I calculate CGPA for multiple semesters?</h4><p>Yes. Add each semester and enter all courses that count toward your cumulative result.</p><h4>Why do credit hours matter?</h4><p>Credit hours weight each course. A four-credit course contributes more than a one-credit course with the same grade.</p><h4>Does every university use this exact scale?</h4><p>No. Grade boundaries and grade-point equivalents vary. Check your university's official grading policy.</p><h4>Does the calculator save my grades?</h4><p>No. Calculations run in your browser; this page does not save course entries to a SmartToolsHub server.</p><p>Explore the <a href="percentage-calculator.html">Percentage Calculator</a> or return to <a href="index.html#tools">all SmartToolsHub tools</a>.</p></section></main><footer><p><strong>SmartToolsHub</strong> · Free online tools for everyday work.</p><p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="disclaimer.html">Disclaimer</a></p><small>© <span id="year"></span> SmartToolsHub.</small></footer>
+:root{--ink:#15213b;--muted:#68738b;--bg:#f5f7fc;--line:#e5eaf3;--brand:#5556d9;--shadow:0 12px 35px #1725540d}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#101a35,#202e59);color:#fff;padding:18px 22px}nav{max-width:960px;margin:auto;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:850;font-size:21px;color:#fff;text-decoration:none}.logo span{color:#7ee2d4}nav a:not(.logo){color:#dce5ff;text-decoration:none;font-size:14px}
+main{max-width:960px;margin:40px auto;padding:0 22px 55px}.intro{text-align:center;margin:0 auto 28px;max-width:740px}.eyebrow{color:#5556cf;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}h1{font-size:clamp(32px,5vw,46px);line-height:1.12;margin:10px 0}.intro p{color:var(--muted)}
+.workspace,.info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}.section-title,.semester-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.section-title h2{margin:0;font-size:21px}
+button,input{font:inherit}button{border:0;border-radius:10px;padding:10px 15px;font-weight:700;cursor:pointer}.primary{background:var(--brand);color:white}.secondary{background:#edf0f7;color:#26334f}.add{background:#e9f8f6;color:#087d77}.remove{background:#fff0f0;color:#a33}
+.semester{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:15px}.semester h3{margin:0;font-size:17px}.semester-fields{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:13px;margin-top:15px}.field label{display:block;font-size:13px;font-weight:700;color:#536078;margin-bottom:6px}.field input{width:100%;min-width:0;border:1px solid #dce2ee;border-radius:9px;padding:11px;background:white;color:var(--ink)}.field small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.metric{background:#f5f6ff;border:1px solid #e5e7ff;border-radius:12px;padding:15px;text-align:center}.metric strong{display:block;font-size:27px;color:#4546bf;font-variant-numeric:tabular-nums}.metric span{font-size:13px;color:var(--muted)}
+.status{min-height:24px;color:var(--muted);font-size:13px;margin:12px 0 0}.note{background:#f5f7fc;border-left:4px solid #16a6a1;padding:12px 14px;border-radius:8px;color:#4d5b73;font-size:14px;margin-top:14px}
+.info{margin-top:24px}.info h2{font-size:22px}.info h3{font-size:17px;margin:20px 0 5px}.info p,.info li{color:#59657d}.info a{color:#4849c6}.formula{background:#f5f6ff;padding:13px 15px;border-radius:10px;font-weight:750;color:#3839a5;overflow-wrap:anywhere}
+footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}footer a{color:#8ee5d8}
+@media(max-width:650px){main{margin-top:28px}.workspace,.info{padding:16px}.semester-fields{grid-template-columns:1fr 1fr}.semester-fields .field:first-child{grid-column:1/-1}.results{grid-template-columns:1fr 1fr}.metric:last-child{grid-column:span 2}}
+@media(max-width:390px){.semester-fields{grid-template-columns:1fr}.semester-fields .field:first-child{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><nav><a class="logo" href="index.html">SmartTools<span>Hub</span></a><a href="index.html#tools">All tools</a></nav></header>
+<main>
+<section class="intro"><div class="eyebrow">Free education calculator</div><h1>Semester-Wise CGPA Calculator</h1><p>Enter the GPA and total credit hours for each semester to calculate your cumulative CGPA. No need to add individual subjects or course grades.</p></section>
+<section class="workspace" aria-label="Semester-wise CGPA calculator">
+<div class="section-title"><h2>Your semesters</h2><button class="add" id="addSemester" type="button">+ Add semester</button></div>
+<div id="semesters"></div>
+<div class="actions"><button class="primary" id="calculate" type="button">Calculate CGPA</button><button class="secondary" id="reset" type="button">Reset all</button></div>
+<div class="results" aria-live="polite">
+<div class="metric"><strong id="overallCgpa">—</strong><span>Overall CGPA</span></div>
+<div class="metric"><strong id="totalSemesters">0</strong><span>Semesters included</span></div>
+<div class="metric"><strong id="totalCredits">0</strong><span>Total credit hours</span></div>
+</div>
+<p class="status" id="status" role="status">Enter a semester GPA and its total credit hours. Add more semesters as needed.</p>
+<div class="note"><strong>Important:</strong> Enter every semester GPA on a 4.0 scale. If your university uses another scale, convert the semester GPA to an equivalent 4.0 value using your institution's official guidance before entering it. This calculator provides an estimate, not an official transcript result.</div>
+</section>
+<section class="info">
+<h2>How to use the semester-wise CGPA calculator</h2>
+<ol><li>Enter a semester label, such as Semester 1 or Fall 2026.</li><li>Enter the GPA earned in that semester, from 0.00 to 4.00.</li><li>Enter the total credit hours counted for that semester.</li><li>Select <strong>+ Add semester</strong> to enter another term.</li><li>Choose <strong>Calculate CGPA</strong> to see your cumulative result.</li></ol>
+<h3>CGPA formula</h3>
+<p>The calculator weights each semester GPA by that semester's total credit hours. This means a semester with more credit hours has a greater effect on your cumulative CGPA.</p>
+<div class="formula">CGPA = Σ (Semester GPA × Semester Credit Hours) ÷ Σ Semester Credit Hours</div>
+<h3>Example calculation</h3>
+<p>Suppose your results are:</p>
+<ul><li>Semester 1: GPA 3.50, 15 credit hours</li><li>Semester 2: GPA 3.80, 18 credit hours</li></ul>
+<p>Weighted points = (3.50 × 15) + (3.80 × 18) = 120.9. Total credits = 33. Your cumulative CGPA is 120.9 ÷ 33 = <strong>3.66</strong> (rounded to two decimal places).</p>
+<h3>Why are credit hours required?</h3>
+<p>CGPA is normally a credit-weighted average, not a simple average of semester GPAs. Entering credit hours helps account for differences in each semester's course load.</p>
+<h3>What if my university does not use a 4.0 scale?</h3>
+<p>This version accepts GPA values from 0.00 to 4.00. Use your university's official conversion guidance to obtain a comparable 4.0-scale semester GPA. Do not assume that a direct proportion is an officially accepted conversion.</p>
+<h3>Does this calculator include individual subjects?</h3>
+<p>No. This version is semester-wise only. Enter one GPA and one total credit-hour value for each semester; individual course names and grades are not required.</p>
+<h3>Does the calculator save my academic information?</h3>
+<p>No. The calculation runs in your browser. The semester values you enter are not saved to a SmartToolsHub application server.</p>
+<p>Explore the <a href="percentage-calculator.html">Percentage Calculator</a> or return to <a href="index.html#tools">all SmartToolsHub tools</a>.</p>
+</section>
+</main>
+<footer><p><strong>SmartToolsHub</strong> · Free online tools for everyday work.</p><p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="disclaimer.html">Disclaimer</a></p><small>© <span id="year"></span> SmartToolsHub.</small></footer>
 <script>
-const grades=[["A",4],["A−",3.7],["B+",3.3],["B",3],["B−",2.7],["C+",2.3],["C",2],["C−",1.7],["D",1],["F",0]];let semesterCount=0;const host=document.getElementById("semesters");const statusMessage=m=>document.getElementById("status").textContent=m;
-function gradeSelect(){return '<select class="grade" aria-label="Course grade">'+grades.map(([n,v])=>'<option value="'+v+'">'+n+' — '+v.toFixed(1)+'</option>').join("")+'</select>'}
-function addCourse(section){const row=document.createElement("div");row.className="course";row.innerHTML='<input class="course-name" type="text" maxlength="80" placeholder="Course name (optional)" aria-label="Course name">'+gradeSelect()+'<input class="credits" type="number" min="0.5" max="30" step="0.5" value="3" aria-label="Credit hours"><button class="remove" type="button" aria-label="Remove course">×</button>';row.querySelector("button").addEventListener("click",()=>row.remove());section.querySelector(".course-list").appendChild(row)}
-function addSemester(){semesterCount++;const section=document.createElement("section");section.className="semester";section.innerHTML='<div class="semester-head"><h3>Semester '+semesterCount+'</h3><button class="secondary remove-semester" type="button">Remove semester</button></div><div class="course-head"><span>Course</span><span>Grade</span><span>Credit hours</span><span></span></div><div class="course-list"></div><div class="actions"><button class="add add-course" type="button">+ Add course</button></div>';section.querySelector(".add-course").addEventListener("click",()=>addCourse(section));section.querySelector(".remove-semester").addEventListener("click",()=>section.remove());host.appendChild(section);addCourse(section)}
-function calculate(){const semesters=[...host.querySelectorAll(".semester")];if(!semesters.length){statusMessage("Add at least one semester.");return}let points=0,credits=0,lastPoints=0,lastCredits=0;for(let i=0;i<semesters.length;i++){let sp=0,sc=0;for(const row of semesters[i].querySelectorAll(".course")){const c=Number(row.querySelector(".credits").value),g=Number(row.querySelector(".grade").value);if(!Number.isFinite(c)||c<=0||c>30){statusMessage("Enter credit hours greater than 0 and no more than 30 for every course.");row.querySelector(".credits").focus();return}sp+=g*c;sc+=c}if(sc===0){statusMessage("Each semester must contain at least one course with valid credit hours.");return}points+=sp;credits+=sc;if(i===semesters.length-1){lastPoints=sp;lastCredits=sc}}document.getElementById("currentGpa").textContent=(lastPoints/lastCredits).toFixed(2);document.getElementById("overallCgpa").textContent=(points/credits).toFixed(2);document.getElementById("totalCredits").textContent=credits.toFixed(1);statusMessage("Calculation complete. Results use the example 4.0 grading scale.")}
-document.getElementById("addSemester").addEventListener("click",addSemester);document.getElementById("calculate").addEventListener("click",calculate);document.getElementById("reset").addEventListener("click",()=>{host.innerHTML="";semesterCount=0;["currentGpa","overallCgpa"].forEach(id=>document.getElementById(id).textContent="—");document.getElementById("totalCredits").textContent="0";statusMessage("All entries cleared.");addSemester()});document.getElementById("year").textContent=new Date().getFullYear();addSemester();
-</script></body></html>
+const host=document.getElementById("semesters");
+let semesterCount=0;
+const statusMessage=message=>{document.getElementById("status").textContent=message};
+function addSemester(){
+ semesterCount++;
+ const section=document.createElement("section");
+ section.className="semester";
+ section.innerHTML='<div class="semester-head"><h3>Semester '+semesterCount+'</h3><button class="remove remove-semester" type="button">Remove</button></div><div class="semester-fields"><div class="field"><label>Semester name or number</label><input class="semester-name" type="text" maxlength="50" placeholder="e.g. Semester 1" value="Semester '+semesterCount+'"></div><div class="field"><label>Semester GPA (0–4.0)</label><input class="semester-gpa" type="number" min="0" max="4" step="0.01" placeholder="e.g. 3.50"></div><div class="field"><label>Total credit hours</label><input class="semester-credits" type="number" min="0.5" max="60" step="0.5" placeholder="e.g. 15"></div></div>';
+ section.querySelector(".remove-semester").addEventListener("click",()=>{section.remove();renumberSemesters()});
+ host.appendChild(section);
+}
+function renumberSemesters(){
+ [...host.querySelectorAll(".semester")].forEach((section,index)=>{section.querySelector("h3").textContent=section.querySelector(".semester-name").value.trim()||"Semester "+(index+1)});
+}
+function calculate(){
+ const semesters=[...host.querySelectorAll(".semester")];
+ if(!semesters.length){statusMessage("Add at least one semester.");return}
+ let weightedPoints=0,totalCredits=0,validCount=0;
+ for(const section of semesters){
+  const name=section.querySelector(".semester-name").value.trim()||"Unnamed semester";
+  const gpaInput=section.querySelector(".semester-gpa");
+  const creditsInput=section.querySelector(".semester-credits");
+  const gpa=Number(gpaInput.value),credits=Number(creditsInput.value);
+  if(gpaInput.value.trim()===""||!Number.isFinite(gpa)||gpa<0||gpa>4){statusMessage("Enter a GPA from 0.00 to 4.00 for "+name+".");gpaInput.focus();return}
+  if(creditsInput.value.trim()===""||!Number.isFinite(credits)||credits<=0||credits>60){statusMessage("Enter credit hours greater than 0 and no more than 60 for "+name+".");creditsInput.focus();return}
+  weightedPoints+=gpa*credits;totalCredits+=credits;validCount++;
+ }
+ if(totalCredits<=0){statusMessage("Enter valid credit hours for at least one semester.");return}
+ document.getElementById("overallCgpa").textContent=(weightedPoints/totalCredits).toFixed(2);
+ document.getElementById("totalSemesters").textContent=String(validCount);
+ document.getElementById("totalCredits").textContent=Number.isInteger(totalCredits)?String(totalCredits):totalCredits.toFixed(1);
+ statusMessage("CGPA calculated successfully using "+validCount+" semester"+(validCount===1?"":"s")+".");
+}
+document.getElementById("addSemester").addEventListener("click",addSemester);
+document.getElementById("calculate").addEventListener("click",calculate);
+document.getElementById("reset").addEventListener("click",()=>{host.innerHTML="";semesterCount=0;document.getElementById("overallCgpa").textContent="—";document.getElementById("totalSemesters").textContent="0";document.getElementById("totalCredits").textContent="0";statusMessage("All entries cleared.");addSemester()});
+document.getElementById("year").textContent=new Date().getFullYear();
+addSemester();
+</script>
+</body>
+</html>
