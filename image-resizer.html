@@ -19,6 +19,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"SmartToolsHub Image Resizer","url":"https://smarttoolshubpro.github.io/image-resizer.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"browserRequirements":"Requires a modern browser with HTML5 Canvas support.","featureList":["Resize images to custom maximum width and height","Preserve the original image aspect ratio","Preview resized images","Download resized PNG images","Process images locally in the browser"],"description":"A free online image resizer for setting maximum image dimensions, preserving aspect ratio, previewing results and downloading resized PNG images in the browser."}
 </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I resize an image to a specific size?","acceptedAnswer":{"@type":"Answer","text":"Select your image, enter the maximum width and height in pixels, then choose Resize image. The result fits within those dimensions while keeping its original proportions."}},{"@type":"Question","name":"Can I resize an image by changing only its width?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter a maximum width and leave the height empty. The tool calculates the height automatically to preserve the original aspect ratio."}},{"@type":"Question","name":"Will this image resizer crop or stretch my image?","acceptedAnswer":{"@type":"Answer","text":"No. It scales the image proportionally to fit inside the dimensions you provide. It does not crop the image or stretch it out of shape."}},{"@type":"Question","name":"Which file format does the resized image use?","acceptedAnswer":{"@type":"Answer","text":"The resized image is downloaded as a PNG file. PNG is widely supported and can preserve transparency in supported source images."}},{"@type":"Question","name":"Can I resize images on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can use this tool in a modern mobile browser that supports image previews and HTML canvas. Processing speed depends on your device and the image size."}},{"@type":"Question","name":"Is this online image resizer free?","acceptedAnswer":{"@type":"Answer","text":"Yes. SmartToolsHub's image resizer is free to use in your browser and does not require an account."}}]}
+</script>
 <title>Free Online Image Resizer | SmartToolsHub</title>
 <style>
 :root{--ink:#15213b;--muted:#58647a;--bg:#f5f7fc;--line:#e5eaf3;--brand:#5b5ce2;--shadow:0 12px 35px #1725540d}
@@ -47,7 +50,7 @@ footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}foot
 <div><label for="maxWidth">Maximum width (pixels)</label><input id="maxWidth" type="number" min="1" max="10000" step="1" placeholder="e.g. 1200"></div>
 <div><label for="maxHeight">Maximum height (pixels)</label><input id="maxHeight" type="number" min="1" max="10000" step="1" placeholder="e.g. 800"></div>
 </div>
-<p class="note">Enter at least one dimension. If both are entered, the image fits inside the box without changing its aspect ratio. Images are processed locally in your browser.</p>
+<p class="note">Enter at least one maximum dimension. If both are entered, the image fits inside the box without changing its aspect ratio. This tool reduces images to fit; it does not enlarge them. Images are processed locally in your browser.</p>
 <div class="actions"><button class="primary" id="resize" type="button">Resize image</button><button class="secondary" id="clear" type="button">Clear</button></div>
 <div class="preview"><img id="preview" alt="Preview of resized image"><div id="placeholder">Your resized image preview will appear here.</div><div class="details" id="details"></div><div class="actions" style="justify-content:center"><a class="download primary" id="download" hidden>Download resized image</a></div></div>
 <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -73,14 +76,14 @@ footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}foot
 <p>These are starting points, not universal size rules. Different websites and devices may use different display dimensions.</p>
 <h2>Resize, crop or compress: what is the difference?</h2>
 <p>Resizing changes the pixel width and height while keeping the picture proportional. Cropping removes part of the image to change its framing or aspect ratio. Compression reduces the file size, often by changing image encoding or quality. If you need a smaller file as well as smaller dimensions, use the <a href="image-compressor.html">Image Compressor</a> after resizing.</p>
-<p>This tool exports a PNG image. Review the downloaded result before replacing your original, especially if transparency or fine detail matters.</p>
+<p>This tool exports a PNG image and retains transparency in supported source images. Resizing creates a new file and may remove metadata such as camera or location details. Animated formats such as GIF are exported as a still image, not as an animation. Review the downloaded result before replacing your original.</p>
 </section>
 
 <h2>Frequently asked questions</h2>
 <details><summary>How do I resize an image to a specific size?</summary><p>Select your image, enter the maximum width and height in pixels, then choose Resize image. The result fits within those dimensions while keeping its original proportions.</p></details>
 <details><summary>Can I resize an image by changing only its width?</summary><p>Yes. Enter a maximum width and leave the height empty. The tool calculates the height automatically to preserve the original aspect ratio.</p></details>
 <details><summary>Will this image resizer crop or stretch my image?</summary><p>No. It scales the image proportionally to fit inside the dimensions you provide. It does not crop the image or stretch it out of shape.</p></details>
-<details><summary>Which file format does the resized image use?</summary><p>The resized image is downloaded as a PNG file. PNG is widely supported and can preserve sharp edges and transparency in many images.</p></details>
+<details><summary>Which file format does the resized image use?</summary><p>The resized image is downloaded as a PNG file. PNG is widely supported and can preserve transparency in supported source images.</p></details>
 <details><summary>Can I resize images on my phone?</summary><p>Yes. You can use this tool in a modern mobile browser that supports image previews and HTML canvas. Processing speed depends on your device and the image size.</p></details>
 <details><summary>Is this online image resizer free?</summary><p>Yes. SmartToolsHub's image resizer is free to use in your browser and does not require an account.</p></details>
 <p>Need to reduce the file size as well as the dimensions? Try our <a href="image-compressor.html">free online Image Compressor</a>. You can also explore all tools on the <a href="index.html">SmartToolsHub homepage</a>.</p>
@@ -133,7 +136,7 @@ function resizeImage(){
    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
    const ctx=canvas.getContext('2d');
    if(!ctx){$('status').textContent='Image processing is not supported in this browser.';return;}
-   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,width,height);ctx.drawImage(img,0,0,width,height);
+   ctx.drawImage(img,0,0,width,height);
    canvas.toBlob(blob=>{
     if(!blob){$('status').textContent='Could not create the resized image. Try another image.';return;}
     resetPreview();resizedUrl=URL.createObjectURL(blob);
