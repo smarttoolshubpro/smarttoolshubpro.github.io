@@ -19,6 +19,54 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"SmartToolsHub Percentage Calculator","url":"https://smarttoolshubpro.github.io/percentage-calculator.html","applicationCategory":"CalculatorApplication","operatingSystem":"Any","isAccessibleForFree":true,"featureList":["Find a percentage of a number","Calculate what percentage one number is of another","Calculate percentage increases and decreases","Automatically update results as values change"],"description":"A free online percentage calculator for percentage-of calculations, percentage shares, and percentage increases or decreases."}
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate a percentage of a number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the number by the percentage and divide by 100. For example, 20% of 150 is (150 × 20) ÷ 100 = 30."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find what percentage one number is of another?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the part by the whole and multiply by 100. For example, 30 ÷ 150 × 100 = 20%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate percentage increase?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subtract the starting value from the new value, divide the difference by the starting value, and multiply by 100. A change from 100 to 125 is a 25% increase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate a discount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the original price by the discount percentage and divide by 100. Subtract that discount amount from the original price to get the sale price. For example, 25% off $80 is a $20 discount, leaving $60 to pay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between percent and percentage points?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Percentage points are the arithmetic difference between two percentages. A move from 40% to 50% is 10 percentage points, while the relative increase compared with 40% is 25%."
+      }
+    }
+  ]
+}
+</script>
 <title>Free Online Percentage Calculator | SmartToolsHub</title>
 <style>
 :root{--ink:#15213b;--muted:#68738b;--bg:#f5f7fc;--line:#e5eaf3;--brand:#5b5ce2;--shadow:0 12px 35px #1725540d}
@@ -49,10 +97,11 @@ footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}foot
 <option value="change">Calculate percentage increase or decrease</option>
 </select>
 <div class="fields">
-<div class="field"><label id="firstLabel" for="first">Percentage (%)</label><input id="first" type="number" step="any" inputmode="decimal" placeholder="Enter percentage"></div>
-<div class="field"><label id="secondLabel" for="second">Number</label><input id="second" type="number" step="any" inputmode="decimal" placeholder="Enter number"></div>
+<div class="field"><label id="firstLabel" for="first">Percentage (%)</label><input id="first" type="number" step="any" inputmode="decimal" aria-describedby="hint" placeholder="Enter percentage"></div>
+<div class="field"><label id="secondLabel" for="second">Number</label><input id="second" type="number" step="any" inputmode="decimal" aria-describedby="hint" placeholder="Enter number"></div>
 </div>
 <p class="note" id="hint">Example: 20% of 150 = 30.</p>
+<p class="note">Results are displayed to a maximum of six decimal places. Currency symbols are not added automatically.</p>
 <div class="result" id="result" aria-live="polite">Enter both values to see your result.</div>
 <div class="actions"><button class="primary" id="copy" type="button">Copy result</button><button class="secondary" id="clear" type="button">Clear all</button></div>
 <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -118,6 +167,7 @@ footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}foot
 <li><a href="case-converter.html">Case Converter</a></li>
 <li><a href="remove-extra-spaces.html">Remove Extra Spaces</a></li>
 <li><a href="age-calculator.html">Age Calculator</a></li>
+<li><a href="cgpa-calculator.html">CGPA Calculator</a></li>
 <li><a href="bmi-calculator.html">BMI Calculator</a></li>
 <li><a href="password-generator.html">Password Generator</a></li>
 <li><a href="json-formatter.html">JSON Formatter</a></li>
