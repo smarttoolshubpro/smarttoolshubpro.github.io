@@ -4,20 +4,20 @@
 <meta charset="utf-8">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5181195813168580" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Calculate a percentage of a number, find percentage shares, or work out percentage increases and decreases with this free online calculator.">
+<meta name="description" content="Calculate the percentage difference between two numbers, compare values with the average-based formula, and see a worked example in this free calculator.">
 <meta name="theme-color" content="#101a35">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://smarttoolshubpro.github.io/percentage-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SmartToolsHub">
-<meta property="og:title" content="Free Online Percentage Calculator | SmartToolsHub">
-<meta property="og:description" content="Find a percentage of a number, compare values, and calculate percentage increases or decreases with this free calculator.">
+<meta property="og:title" content="Percentage Difference Calculator | SmartToolsHub">
+<meta property="og:description" content="Calculate percentage differences between two positive values, alongside percentages, shares and percentage changes.">
 <meta property="og:url" content="https://smarttoolshubpro.github.io/percentage-calculator.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free Online Percentage Calculator | SmartToolsHub">
-<meta name="twitter:description" content="Calculate percentages, percentage shares, increases and decreases instantly in your browser.">
+<meta name="twitter:title" content="Percentage Difference Calculator | SmartToolsHub">
+<meta name="twitter:description" content="Compare two positive values with the percentage-difference formula in this free online calculator.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"SmartToolsHub Percentage Calculator","url":"https://smarttoolshubpro.github.io/percentage-calculator.html","applicationCategory":"CalculatorApplication","operatingSystem":"Any","isAccessibleForFree":true,"featureList":["Find a percentage of a number","Calculate what percentage one number is of another","Calculate percentage increases and decreases","Automatically update results as values change"],"description":"A free online percentage calculator for percentage-of calculations, percentage shares, and percentage increases or decreases."}
+{"@context":"https://schema.org","@type":"WebApplication","name":"SmartToolsHub Percentage Calculator","url":"https://smarttoolshubpro.github.io/percentage-calculator.html","applicationCategory":"CalculatorApplication","operatingSystem":"Any","isAccessibleForFree":true,"featureList":["Find a percentage of a number","Calculate what percentage one number is of another","Calculate percentage increases and decreases","Calculate the percentage difference between two positive values","Automatically update results as values change"],"description":"A free online percentage calculator for percentage-of calculations, percentage shares, percentage increases or decreases, and percentage difference."}
 </script>
 <script type="application/ld+json">
 {
@@ -58,6 +58,14 @@
     },
     {
       "@type": "Question",
+      "name": "What is the difference between percentage difference and percentage change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Percentage difference compares two values using their average as the base, so neither value is treated as the starting point. Percentage change measures how much a value changes from a specific starting value. For example, the percentage difference between 80 and 100 is 22.22%, while the percentage increase from 80 to 100 is 25%."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "What is the difference between percent and percentage points?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -67,7 +75,7 @@
   ]
 }
 </script>
-<title>Free Online Percentage Calculator | SmartToolsHub</title>
+<title>Percentage Difference Calculator | SmartToolsHub</title>
 <style>
 :root{--ink:#15213b;--muted:#68738b;--bg:#f5f7fc;--line:#e5eaf3;--brand:#5b5ce2;--shadow:0 12px 35px #1725540d}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink);background:var(--bg)}
@@ -88,13 +96,14 @@ footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}foot
 <body>
 <header><nav aria-label="Main navigation"><a class="logo" href="index.html">SmartTools<span>Hub</span></a><div><a href="index.html#tools">All tools</a></div></nav></header>
 <main>
-<section class="intro"><div class="eyebrow">Free online calculator</div><h1>Free Online Percentage Calculator</h1><p>Calculate a percentage of a number, find what percentage one value is of another, or work out a percentage increase or decrease. Enter your values and see the result update automatically. Use it for discounts, test scores, budgets and price changes on desktop or mobile.</p></section>
+<section class="intro"><div class="eyebrow">Free online calculator</div><h1>Percentage Difference Calculator</h1><p>Compare two positive numbers with this free percentage difference calculator. Find the difference relative to their average, or calculate a percentage of a number, a part-to-whole share, or a percentage increase or decrease. Results update as you enter values in your browser.</p></section>
 <section class="workspace" aria-label="Percentage calculator">
 <label for="mode">What would you like to calculate?</label>
 <select id="mode">
 <option value="of">Find a percentage of a number</option>
 <option value="share">Find what percentage one number is of another</option>
 <option value="change">Calculate percentage increase or decrease</option>
+<option value="difference">Find the percentage difference between two numbers</option>
 </select>
 <div class="fields">
 <div class="field"><label id="firstLabel" for="first">Percentage (%)</label><input id="first" type="number" step="any" inputmode="decimal" aria-describedby="hint" placeholder="Enter percentage"></div>
@@ -113,13 +122,17 @@ footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}foot
 <p><strong>Percentage of a number:</strong> 20% of 150 is 30. Multiply 150 by 20 and divide by 100.</p>
 <p><strong>What percentage:</strong> 30 is 20% of 150. Divide 30 by 150 and multiply by 100.</p>
 <p><strong>Percentage change:</strong> A change from 100 to 125 is a 25% increase. A change from 100 to 80 is a 20% decrease.</p>
+<p><strong>Percentage difference:</strong> The difference between 80 and 100 is 22.22%, using their average (90) as the base: 20 ÷ 90 × 100 = 22.22%.</p>
 <h2>Percentage formulas explained</h2>
 <p>A percentage means “out of 100”. The right formula depends on the question you are trying to answer:</p>
 <ul>
 <li><strong>Find a percentage of a number:</strong> (percentage ÷ 100) × number.</li>
 <li><strong>Find what percentage one number is of another:</strong> (part ÷ whole) × 100.</li>
 <li><strong>Find percentage change:</strong> ((new value − starting value) ÷ the absolute value of the starting value) × 100, using a non-zero starting value. This calculator uses the absolute starting value as the denominator.</li>
+<li><strong>Find percentage difference:</strong> (absolute difference between the two values ÷ their average) × 100. Use two positive values. Neither value is treated as the starting value.</li>
 </ul>
+<h3>How to calculate percentage difference</h3>
+<p>Percentage difference compares two values using their average as the base. Subtract the smaller value from the larger one, divide that difference by the average of both values, then multiply by 100. For example, the difference between 80 and 100 is 20. Their average is 90. So 20 ÷ 90 × 100 = 22.22%. Enter two positive values in the calculator and choose “Find the percentage difference between two numbers”. If both values are zero, the average is zero and the percentage difference is undefined.</p>
 <h3>Worked example: calculate a sale discount</h3>
 <p>A jacket costs $80 and has a 25% discount. First calculate 25% of 80: (25 ÷ 100) × 80 = $20. Subtract the $20 discount from the original $80 price. The sale price is $60.</p>
 <h3>How to find the original price before a discount</h3>
@@ -149,6 +162,7 @@ footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}foot
 <details><summary>How do I calculate percentage increase?</summary><p>Subtract the starting value from the new value, divide the difference by the starting value, and multiply by 100. A change from 100 to 125 is a 25% increase.</p></details>
 <details><summary>How do I calculate percentage decrease?</summary><p>Subtract the new value from the starting value, divide by the starting value, and multiply by 100. A change from 100 to 80 is a 20% decrease.</p></details>
 <details><summary>What is the difference between percent and percentage points?</summary><p>Percentage points are the arithmetic difference between two percentages. A move from 40% to 50% is 10 percentage points, while the relative increase compared with 40% is 25%.</p></details>
+<details><summary>What is the difference between percentage difference and percentage change?</summary><p>Percentage difference compares two values using their average as the base, so neither value is treated as the starting point. Percentage change measures how much a value changes from a specific starting value. For example, the percentage difference between 80 and 100 is 22.22%, while the percentage increase from 80 to 100 is 25%.</p></details>
 <details><summary>How do I calculate a discount?</summary><p>Multiply the original price by the discount percentage and divide by 100. Subtract that discount amount from the original price to get the sale price. For example, 25% off $80 is a $20 discount, leaving $60 to pay.</p></details>
 <details><summary>Why can't I calculate percentage change from zero?</summary><p>The percentage-change formula divides by the starting value. Division by zero is undefined, so a percentage change from zero cannot be expressed as a finite percentage.</p></details>
 <details><summary>How does this calculator handle a negative starting value?</summary><p>For percentage change, it divides the difference between the new and starting values by the absolute value of the starting value. The result is labelled as an increase when the new value is higher, or a decrease when it is lower. Other fields may use a different convention for negative starting values.</p></details>
@@ -191,6 +205,10 @@ function updateLabels(){
     $('firstLabel').textContent='Part (the number you have)';$('secondLabel').textContent='Whole (the total number)';
     first.placeholder='Enter part';second.placeholder='Enter whole';
     $('hint').textContent='Example: 30 is 20% of 150.';
+  }else if(mode.value==='difference'){
+    $('firstLabel').textContent='First positive value';$('secondLabel').textContent='Second positive value';
+    first.placeholder='Enter first value';second.placeholder='Enter second value';
+    $('hint').textContent='Example: the difference between 80 and 100 is 22.22%.';
   }else{
     $('firstLabel').textContent='Starting value';$('secondLabel').textContent='New value';
     first.placeholder='Enter starting value';second.placeholder='Enter new value';
@@ -208,6 +226,10 @@ function calculate(){
   }else if(mode.value==='share'){
     if(b===0){result.textContent='The whole (second value) cannot be zero.';return;}
     const answer=a/b*100;result.innerHTML='<strong>'+format(answer)+'%</strong><div>'+format(a)+' is '+format(answer)+'% of '+format(b)+'</div>';
+  }else if(mode.value==='difference'){
+    if(a<=0||b<=0){result.textContent='Enter two positive values greater than zero to calculate percentage difference.';return;}
+    const difference=Math.abs(a-b),average=(a+b)/2,answer=difference/average*100;
+    result.innerHTML='<strong>'+format(answer)+'% difference</strong><div>|'+format(a)+' − '+format(b)+'| ÷ (('+format(a)+' + '+format(b)+') ÷ 2) × 100</div>';
   }else{
     if(a===0){result.textContent='Percentage change cannot be calculated when the starting value is zero.';return;}
     const change=(b-a)/Math.abs(a)*100, direction=change>0?'increase':change<0?'decrease':'no change';
