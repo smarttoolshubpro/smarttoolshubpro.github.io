@@ -19,6 +19,54 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"SmartToolsHub Image Compressor","url":"https://smarttoolshubpro.github.io/image-compressor.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","isAccessibleForFree":true,"browserRequirements":"Requires a modern browser with HTML5 Canvas support.","featureList":["Compress images online in your browser","Adjust image compression quality","Export images as WebP or JPEG","Compare original and compressed file sizes","Download compressed images"],"description":"A free online image compressor for adjusting image quality, comparing original and compressed file sizes, and downloading WebP or JPEG images in the browser."}
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How can I compress an image without losing too much quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose a higher quality setting, such as 80%, then compare the preview with your original. Reduce the setting gradually until you find a good balance between image clarity and file size."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which image formats can I download?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can export the compressed image as WebP or JPEG. WebP is often a good option for smaller web images, while JPEG is widely compatible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this image compressor work on mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The tool works in modern mobile and desktop browsers that support image previews and HTML canvas. Very large images may take longer to process depending on your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compress an image without uploading it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Image processing happens in your browser, so the selected image is not uploaded to a SmartToolsHub server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this image compressor free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can use the SmartToolsHub image compressor for free in your browser without creating an account."
+      }
+    }
+  ]
+}
+</script>
 <title>Free Online Image Compressor | SmartToolsHub</title>
 <style>
 :root{--ink:#15213b;--muted:#58647a;--bg:#f5f7fc;--line:#e5eaf3;--brand:#5b5ce2;--shadow:0 12px 35px #1725540d}
@@ -48,6 +96,7 @@ footer{background:#101a35;color:#c8d2e8;text-align:center;padding:28px 20px}foot
 <div><label for="quality">Compression quality</label><div class="quality-line"><span>Smaller file</span><strong id="qualityValue">80%</strong><span>Higher quality</span></div><input id="quality" type="range" min="10" max="100" value="80" step="5"></div>
 </div>
 <p class="note">A lower quality setting usually creates a smaller file. JPEG does not support transparency; transparent areas are filled with white. The original image is not changed.</p>
+<p class="note">This tool changes file encoding and quality, not pixel dimensions. Re-exporting may remove metadata, and animated images may be saved as a still image. Keep your original if you need its animation or metadata.</p>
 <div class="actions"><button class="primary" id="compress" type="button">Compress image</button><button class="secondary" id="clear" type="button">Clear</button></div>
 <div class="preview"><img id="preview" alt="Preview of compressed image"><div id="placeholder">Your compressed image preview will appear here.</div><div class="details" id="details"></div><div class="actions" style="justify-content:center"><a class="download primary" id="download" hidden>Download compressed image</a></div></div>
 <p class="status" id="status" role="status" aria-live="polite"></p>
