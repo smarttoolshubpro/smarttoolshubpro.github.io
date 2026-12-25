@@ -90,7 +90,20 @@ footer a{color:#8ee5d8}
 <section class="workspace" aria-label="Meta description generator">
 <label for="topic">Page or article topic <span aria-hidden="true">*</span></label>
 <input id="topic" type="text" maxlength="120" placeholder="e.g. Best free image editing tools">
-<p class="hint">Describe what the page is actually about. The generator uses writing templates to create a starting draft; it does not analyse your page or search rankings.</p>
+<p class="hint">Describe the page accurately. Choose its type and, if useful, add one real benefit or detail. This template-based tool does not analyse your webpage or search rankings.</p>
+
+<label for="pageType">Page type</label>
+<select id="pageType">
+<option value="general">General webpage</option>
+<option value="article">Article or blog post</option>
+<option value="tool">Online tool or calculator</option>
+<option value="product">Product or service page</option>
+<option value="guide">Tutorial or guide</option>
+</select>
+
+<label for="benefit">Main benefit or useful detail (optional)</label>
+<input id="benefit" type="text" maxlength="100" placeholder="e.g. compare features and choose the right option">
+<p class="hint">Add one specific detail that visitors will actually find on the page. This helps make the draft more distinctive.</p>
 
 <label for="keyword">Main keyword (optional)</label>
 <input id="keyword" type="text" maxlength="80" placeholder="e.g. free image editing tools">
@@ -203,30 +216,50 @@ const $=id=>document.getElementById(id);
 function updateCount(){
   const length=$('result').value.length;
   $('charCount').textContent=length;
-  $('lengthHint').textContent=length===0?'Suggested length: around 150–160 characters':length<140?'A little short; consider adding useful detail.':length<=160?'Within the suggested drafting range.':'Longer than the suggested drafting range.';
+  $('lengthHint').textContent=length===0?'A practical drafting guide is around 150–160 characters.':length<120?'Short draft. Check that it explains the page clearly.':length<=160?'Within the suggested drafting range.':length<=200?'Longer draft. Remove anything unnecessary.':'Long draft. Consider making it more concise.';
+}
+function clean(value){
+  return value.replace(/\s+/g,' ').replace(/[.?!]+$/,'').trim();
 }
 function makeDescription(){
-  const topic=$('topic').value.trim();
-  const keyword=$('keyword').value.trim();
-  const brand=$('brand').value.trim();
+  const topic=clean($('topic').value);
+  const keyword=clean($('keyword').value);
+  const benefit=clean($('benefit').value);
+  const brand=clean($('brand').value);
   const style=$('style').value;
+  const pageType=$('pageType').value;
   if(!topic){
     $('status').textContent='Please enter a page or article topic first.';
     $('status').className='status error';
     $('topic').focus();
     return;
   }
-  const subject=keyword && !topic.toLowerCase().includes(keyword.toLowerCase())?keyword+' about '+topic:topic;
-  let draft;
-  if(style==='engaging'){
-    draft='Explore '+subject+'. Find useful insights, practical tips and clear guidance to help you get started'+(brand?' with '+brand:'')+'.';
-  }else if(style==='professional'){
-    draft='Learn about '+subject+' with practical information, key details and helpful guidance'+(brand?' from '+brand:'')+'.';
+  const topicText=topic.charAt(0).toUpperCase()+topic.slice(1);
+  const keywordText=keyword && !topic.toLowerCase().includes(keyword.toLowerCase())?keyword:null;
+  let opening;
+  if(pageType==='article') opening=style==='professional'?'Read about ':style==='engaging'?'Explore ':'Learn about ';
+  else if(pageType==='tool') opening=style==='professional'?'Use this online tool to ':style==='engaging'?'Try this online tool to ':'Use this online tool to ';
+  else if(pageType==='product') opening=style==='professional'?'Explore ':style==='engaging'?'Find out about ':'Discover ';
+  else if(pageType==='guide') opening=style==='professional'?'Follow this guide to ':style==='engaging'?'Get started with ':'Learn how to ';
+  else opening=style==='professional'?'Find clear information about ':style==='engaging'?'Discover ':'Learn about ';
+  let sentence;
+  if(pageType==='tool'){
+    sentence=opening+topic.toLowerCase()+'. '+(benefit?benefit.charAt(0).toUpperCase()+benefit.slice(1)+'. ':'See what the tool can do and review the result before using it. ');
+  }else if(pageType==='guide'){
+    sentence=opening+topic.toLowerCase()+'. '+(benefit?benefit.charAt(0).toUpperCase()+benefit.slice(1)+'. ':'Follow practical steps and clear explanations to complete the task. ');
+  }else if(pageType==='product'){
+    sentence=opening+topic.toLowerCase()+'. '+(benefit?benefit.charAt(0).toUpperCase()+benefit.slice(1)+'. ':'Review the key details to see whether it suits your needs. ');
+  }else if(pageType==='article'){
+    sentence=opening+topic.toLowerCase()+'. '+(benefit?benefit.charAt(0).toUpperCase()+benefit.slice(1)+'. ':'Explore useful context, key points and practical information. ');
   }else{
-    draft='Discover '+subject+' with helpful information, practical tips and simple guidance to help you make informed decisions'+(brand?' from '+brand:'')+'.';
+    sentence=opening+topic.toLowerCase()+'. '+(benefit?benefit.charAt(0).toUpperCase()+benefit.slice(1)+'. ':'Find clear explanations and useful details about the topic. ');
   }
-  $('result').value=draft;
-  $('status').textContent='Description draft generated. Review it for accuracy and edit as needed.';
+  if(keywordText && !sentence.toLowerCase().includes(keywordText.toLowerCase())){
+    sentence=sentence.replace(topic.toLowerCase(),topic.toLowerCase()+' using '+keywordText);
+  }
+  if(brand) sentence=sentence.trim().replace(/[.]?$/,'')+' from '+brand+'.';
+  $('result').value=sentence.replace(/\\s+/g,' ').trim();
+  $('status').textContent='Draft generated. Check that every detail accurately describes your page, then edit it in your own voice.';
   $('status').className='status success';
   updateCount();
 }
@@ -254,6 +287,8 @@ $('result').addEventListener('input',updateCount);
 $('clearBtn').addEventListener('click',()=>{
   $('topic').value='';
   $('keyword').value='';
+  $('benefit').value='';
+  $('pageType').value='general';
   $('brand').value='';
   $('style').value='helpful';
   $('result').value='';
