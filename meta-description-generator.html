@@ -234,32 +234,51 @@ function makeDescription(){
     $('topic').focus();
     return;
   }
-  const topicText=topic.charAt(0).toUpperCase()+topic.slice(1);
-  const keywordText=keyword && !topic.toLowerCase().includes(keyword.toLowerCase())?keyword:null;
-  let opening;
-  if(pageType==='article') opening=style==='professional'?'Read about ':style==='engaging'?'Explore ':'Learn about ';
-  else if(pageType==='tool') opening=style==='professional'?'Use this online tool to ':style==='engaging'?'Try this online tool to ':'Use this online tool to ';
-  else if(pageType==='product') opening=style==='professional'?'Explore ':style==='engaging'?'Find out about ':'Discover ';
-  else if(pageType==='guide') opening=style==='professional'?'Follow this guide to ':style==='engaging'?'Get started with ':'Learn how to ';
-  else opening=style==='professional'?'Find clear information about ':style==='engaging'?'Discover ':'Learn about ';
-  let sentence;
+
+  const lowerTopic=topic.toLowerCase();
+  const capitalise=value=>value.charAt(0).toUpperCase()+value.slice(1);
+  const detail=benefit ? capitalise(benefit) : '';
+  let sentence='';
+
   if(pageType==='tool'){
-    sentence=opening+topic.toLowerCase()+'. '+(benefit?benefit.charAt(0).toUpperCase()+benefit.slice(1)+'. ':'See what the tool can do and review the result before using it. ');
+    const toolName=lowerTopic.replace(/^free\s+online\s+/,'').replace(/^online\s+/,'').replace(/^free\s+/,'').trim();
+    const toolPhrase=/^free\s+online\s+/i.test(topic)?'this free online '+toolName:
+      /^online\s+/i.test(topic)?'this '+lowerTopic:'this online '+toolName;
+    if(detail){
+      sentence=detail.replace(/[.?!]+$/,'')+' with '+toolPhrase+'.';
+    }else{
+      sentence='Use '+toolPhrase+' to get quick, clear results and check your work.';
+    }
   }else if(pageType==='guide'){
-    sentence=opening+topic.toLowerCase()+'. '+(benefit?benefit.charAt(0).toUpperCase()+benefit.slice(1)+'. ':'Follow practical steps and clear explanations to complete the task. ');
-  }else if(pageType==='product'){
-    sentence=opening+topic.toLowerCase()+'. '+(benefit?benefit.charAt(0).toUpperCase()+benefit.slice(1)+'. ':'Review the key details to see whether it suits your needs. ');
+    const opening=style==='engaging'?'Get started with ':style==='professional'?'Follow this guide to ':'Learn how to ';
+    sentence=opening+lowerTopic+'. '+(detail||'Use the practical steps and explanations to complete the task with confidence.');
   }else if(pageType==='article'){
-    sentence=opening+topic.toLowerCase()+'. '+(benefit?benefit.charAt(0).toUpperCase()+benefit.slice(1)+'. ':'Explore useful context, key points and practical information. ');
+    const opening=style==='engaging'?'Explore this article about ':style==='professional'?'Read about ':'Learn more about ';
+    sentence=opening+lowerTopic+'. '+(detail||'Find useful context, clear explanations and practical points to consider.');
+  }else if(pageType==='product'){
+    const opening=style==='engaging'?'Discover ':style==='professional'?'Explore ':'Find out more about ';
+    sentence=opening+lowerTopic+'. '+(detail||'Review the key features and details to decide whether it meets your needs.');
   }else{
-    sentence=opening+topic.toLowerCase()+'. '+(benefit?benefit.charAt(0).toUpperCase()+benefit.slice(1)+'. ':'Find clear explanations and useful details about the topic. ');
+    const opening=style==='engaging'?'Discover ':style==='professional'?'Find clear information about ':'Learn about ';
+    sentence=opening+lowerTopic+'. '+(detail||'Explore the page for useful information, clear explanations and relevant details.');
   }
-  if(keywordText && !sentence.toLowerCase().includes(keywordText.toLowerCase())){
-    sentence=sentence.replace(topic.toLowerCase(),topic.toLowerCase()+' using '+keywordText);
+
+  // Include a supplied keyword only when it is not already represented.
+  // Avoid forcing a second, awkward use of the phrase into the opening sentence.
+  let keywordUsed=!!keyword && (sentence.toLowerCase().includes(keyword.toLowerCase()) || lowerTopic.includes(keyword.toLowerCase()) || (benefit && benefit.toLowerCase().includes(keyword.toLowerCase())));
+  if(keyword && !keywordUsed && pageType!=='tool'){
+    sentence=sentence.replace(/[.?!]+$/,'')+'. Learn more about '+keyword+'.';
+    keywordUsed=true;
   }
-  if(brand) sentence=sentence.trim().replace(/[.]?$/,'')+' from '+brand+'.';
-  $('result').value=sentence.replace(/\\s+/g,' ').trim();
-  $('status').textContent='Draft generated. Check that every detail accurately describes your page, then edit it in your own voice.';
+
+  if(brand && !sentence.toLowerCase().includes(brand.toLowerCase())){
+    sentence=sentence.replace(/[.?!]+$/,'')+' from '+brand+'.';
+  }
+
+  $('result').value=sentence.replace(/\s+/g,' ').trim();
+  $('status').textContent=keyword && !keywordUsed
+    ?'Draft generated. The keyword was left out because it did not fit naturally; add it only if it accurately describes the page. Review and edit the draft before using it.'
+    :'Draft generated. Check that every detail accurately describes your page, then edit it in your own voice.';
   $('status').className='status success';
   updateCount();
 }
