@@ -219,7 +219,7 @@ function updateCount(){
   $('lengthHint').textContent=length===0?'A practical drafting guide is around 150–160 characters.':length<120?'Short draft. Check that it explains the page clearly.':length<=160?'Within the suggested drafting range.':length<=200?'Longer draft. Remove anything unnecessary.':'Long draft. Consider making it more concise.';
 }
 function clean(value){
-  return value.replace(/\\s+/g,' ').replace(/[.?!]+$/,'').trim();
+  return value.replace(/\s+/g,' ').replace(/[.?!]+$/,'').trim();
 }
 function makeDescription(){
   const topic=clean($('topic').value);
