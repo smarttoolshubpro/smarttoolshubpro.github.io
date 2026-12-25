@@ -245,7 +245,7 @@ function makeDescription(){
     const toolPhrase=/^free\s+online\s+/i.test(topic)?'this free online '+toolName:
       /^online\s+/i.test(topic)?'this '+lowerTopic:'this online '+toolName;
     if(detail){
-      sentence=detail.replace(/[.?!]+$/,'')+' with '+toolPhrase+'.';
+      sentence=detail.replace(/[.?!]+$/,'')+' with '+toolPhrase+'. Review the results and use them to guide your next step.';
     }else{
       sentence='Use '+toolPhrase+' to get quick, clear results and check your work.';
     }
